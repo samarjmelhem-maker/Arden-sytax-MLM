@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 6 — Arden Syntax & MLM | Informatics in Pharmacy Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
+<style>
+:root{
+  --navy:#0D2D6B;--teal:#0A7E8C;--coral:#FF6B6B;--yellow:#FFD166;
+  --green:#06D6A0;--lav:#845EC2;--orange:#FF9A3C;
+  --bg:#F2F5FF;--card:#fff;--text:#1a2340;--muted:#5e6e8a;--border:#dde4f5;
+  --r:16px;--sh:0 4px 24px rgba(13,45,107,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:16px}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--teal);border-radius:10px}
+
+/* ━━━ HERO ━━━ */
+.hero{background:linear-gradient(145deg,var(--navy) 0%,#163d80 55%,var(--teal) 100%);
+  color:#fff;padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;opacity:.06;
+  background:repeating-linear-gradient(60deg,#fff 0,#fff 1px,transparent 0,transparent 50%);
+  background-size:20px 20px}
+.week-tag{display:inline-block;background:var(--yellow);color:var(--navy);
+  border-radius:100px;padding:5px 20px;font-size:12px;font-weight:900;
+  letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(24px,5vw,48px);font-weight:900;line-height:1.15;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero-sub{font-size:16px;opacity:.9;max-width:580px;margin:0 auto 20px;font-weight:600}
+.hero-credits{display:flex;justify-content:center;gap:0;flex-wrap:wrap;
+  font-size:12.5px;opacity:.7;font-weight:700}
+.hero-credits span{padding:0 12px;border-right:1px solid rgba(255,255,255,.3)}
+.hero-credits span:last-child{border:none}
+.reassure-badge{display:inline-block;margin-top:18px;
+  background:rgba(6,214,160,.18);border:1.5px solid rgba(6,214,160,.5);
+  border-radius:12px;padding:9px 20px;font-size:13px;font-weight:700;color:#b0ffe8}
+
+/* ━━━ STEPPER NAV ━━━ */
+.stepper-bar{background:#fff;border-bottom:2px solid var(--border);
+  position:sticky;top:0;z-index:200;box-shadow:0 2px 14px rgba(13,45,107,.08)}
+.stepper{max-width:980px;margin:0 auto;padding:0 12px;
+  display:flex;overflow-x:auto;scrollbar-width:none}
+.stepper::-webkit-scrollbar{display:none}
+.step-btn{flex-shrink:0;padding:13px 16px;font-size:13px;font-weight:700;
+  color:var(--muted);border:none;border-bottom:3px solid transparent;
+  background:transparent;cursor:pointer;white-space:nowrap;
+  display:flex;align-items:center;gap:8px;transition:all .2s;
+  font-family:'Nunito',sans-serif}
+.step-btn:hover{color:var(--navy);background:#f4f7ff}
+.step-btn.active{color:var(--teal);border-bottom-color:var(--teal)}
+.step-btn.done{color:var(--green)}
+.step-dot{width:22px;height:22px;border-radius:50%;background:var(--border);
+  color:var(--muted);font-size:11px;font-weight:900;display:flex;
+  align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.step-btn.active .step-dot{background:var(--teal);color:#fff}
+.step-btn.done .step-dot{background:var(--green);color:#fff}
+
+/* progress mini bar under stepper */
+.mini-prog{height:3px;background:var(--border)}
+.mini-prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--green));
+  width:0%;transition:width .5s ease}
+
+/* ━━━ PAGES ━━━ */
+.page{display:none;animation:fadeUp .35s ease both}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.container{max-width:900px;margin:0 auto;padding:32px 20px 60px}
+
+/* ━━━ PAGE NAV FOOTER ━━━ */
+.page-nav{display:flex;justify-content:space-between;align-items:center;
+  margin-top:40px;padding-top:24px;border-top:2px solid var(--border)}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;
+  border-radius:100px;font-size:15px;font-weight:700;cursor:pointer;
+  border:none;font-family:'Nunito',sans-serif;transition:all .2s}
+.nav-prev{background:#fff;color:var(--muted);border:2px solid var(--border)}
+.nav-prev:hover{border-color:var(--teal);color:var(--teal)}
+.nav-next{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff}
+.nav-next:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(13,45,107,.25)}
+.nav-next:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.page-counter{font-size:13px;font-weight:700;color:var(--muted)}
+
+/* ━━━ SECTION HEADERS ━━━ */
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px}
+.sec-icon{width:50px;height:50px;border-radius:16px;display:flex;
+  align-items:center;justify-content:center;font-size:22px;flex-shrink:0;color:#fff}
+.ic-n{background:linear-gradient(135deg,var(--navy),#1a4a8a)}
+.ic-t{background:linear-gradient(135deg,var(--teal),#0fc0d0)}
+.ic-c{background:linear-gradient(135deg,var(--coral),#ff9a5c)}
+.ic-g{background:linear-gradient(135deg,var(--green),#00c896)}
+.ic-l{background:linear-gradient(135deg,var(--lav),#c77dff)}
+.ic-o{background:linear-gradient(135deg,var(--orange),#ffcc66)}
+.sec-head-text h2{font-size:23px;font-weight:900;color:var(--navy)}
+.sec-head-text p{font-size:14px;color:var(--muted);font-weight:600;margin-top:4px}
+
+/* ━━━ CARDS ━━━ */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);
+  border:1.5px solid var(--border);padding:26px 28px;margin-bottom:20px}
+
+/* ━━━ CONTENT BOXES ━━━ */
+.info-box{background:linear-gradient(135deg,#e6f3f8,#d8edf3);
+  border-left:4px solid var(--teal);border-radius:12px;padding:18px 22px;margin:14px 0}
+.info-box h3{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:7px}
+.info-box p,.info-box li{font-size:15px;line-height:1.8}
+.info-box ul,.info-box ol{padding-left:20px;margin-top:6px}
+.info-box li{margin-bottom:5px}
+
+.plain-box{background:#fff;border:2.5px dashed var(--teal);border-radius:14px;
+  padding:16px 20px;margin:14px 0;position:relative}
+.plain-box::before{content:'💬 Plain English';position:absolute;top:-12px;left:16px;
+  background:var(--teal);color:#fff;font-size:10px;font-weight:900;
+  letter-spacing:.12em;text-transform:uppercase;padding:3px 12px;border-radius:100px}
+.plain-box p{font-size:15px;font-weight:600;color:var(--navy);margin-top:4px;line-height:1.75}
+
+.tip-box{display:flex;gap:12px;align-items:flex-start;background:#fffce6;
+  border-left:4px solid var(--yellow);border-radius:12px;padding:14px 18px;margin:14px 0}
+.tip-box p{font-size:14px;font-weight:600;color:#5a3f00;line-height:1.7}
+.tip-box strong{color:#3a2800}
+
+.warn-box{display:flex;gap:12px;align-items:flex-start;background:#fff0f0;
+  border-left:4px solid var(--coral);border-radius:12px;padding:14px 18px;margin:14px 0}
+.warn-box p{font-size:14px;font-weight:600;color:#7a1c1c;line-height:1.7}
+
+.memory-box{background:linear-gradient(135deg,#f0e6ff,#e8d8ff);
+  border:2px solid #c0a0f0;border-radius:14px;padding:18px 22px;margin:14px 0}
+.memory-box h3{font-size:15px;font-weight:800;color:var(--lav);margin-bottom:8px}
+.memory-box p{font-size:14px;color:#3a1c60;font-weight:600;line-height:1.7}
+
+/* ━━━ PHARMACY ANALOGY BANNER ━━━ */
+.analogy{background:linear-gradient(135deg,var(--navy),#1a4a8a);
+  color:#fff;border-radius:16px;padding:24px 26px;margin:18px 0;
+  display:flex;gap:18px;align-items:flex-start}
+.analogy-icon{font-size:38px;flex-shrink:0;line-height:1}
+.analogy h3{font-size:16px;font-weight:800;margin-bottom:7px;color:var(--yellow)}
+.analogy p{font-size:14px;opacity:.9;line-height:1.75;font-weight:600}
+
+/* ━━━ VISUAL DIAGRAM — MLM ANATOMY ━━━ */
+.mlm-anatomy{margin:20px 0;border-radius:16px;overflow:hidden;
+  border:2px solid var(--border);box-shadow:var(--sh)}
+.anat-row{padding:20px 24px;cursor:pointer;transition:all .2s;
+  border-bottom:2px solid rgba(255,255,255,.3);display:flex;
+  gap:16px;align-items:flex-start}
+.anat-row:last-child{border-bottom:none}
+.anat-row.r-maint{background:linear-gradient(135deg,#2d4a9e,#3d5aae);color:#fff}
+.anat-row.r-lib{background:linear-gradient(135deg,#0a6e7c,#0c8a9c);color:#fff}
+.anat-row.r-know{background:linear-gradient(135deg,#8a4a00,#b06000);color:#fff}
+.anat-row:hover{filter:brightness(1.1)}
+.anat-cat-label{writing-mode:vertical-lr;text-orientation:mixed;
+  transform:rotate(180deg);font-size:10px;font-weight:900;letter-spacing:.15em;
+  text-transform:uppercase;opacity:.7;flex-shrink:0;align-self:center;
+  min-width:16px}
+.anat-content{flex:1}
+.anat-cat-title{font-size:17px;font-weight:900;margin-bottom:4px}
+.anat-cat-q{font-size:13px;opacity:.8;font-weight:600;font-style:italic;margin-bottom:12px}
+.anat-slots-row{display:flex;flex-wrap:wrap;gap:8px}
+.anat-slot{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);
+  border-radius:8px;padding:5px 14px;font-size:13px;font-weight:800;
+  cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.anat-slot:hover{background:rgba(255,255,255,.32);transform:scale(1.05)}
+.anat-slot .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.8)}
+/* expand panel */
+.anat-expand{display:none;background:#fff;padding:20px 24px}
+.anat-expand.open{display:block;animation:fadeUp .3s ease}
+.anat-expand h4{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.anat-expand p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:10px}
+.anat-expand .ex-row{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.ex-chip{background:#f0f9fa;border:1.5px solid var(--teal);border-radius:10px;
+  padding:8px 14px;font-size:13px;color:var(--navy);font-weight:700}
+.ex-chip .label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--muted);display:block;margin-bottom:3px}
+
+/* ━━━ SLOT DEEP-DIVE CARDS ━━━ */
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.slot-dc{border-radius:14px;padding:20px;border:2px solid transparent;transition:all .2s}
+.slot-dc:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.1)}
+.s-data{background:#eef3ff;border-color:#b8c6f8}
+.s-evoke{background:#e8f8f5;border-color:#80d8c8}
+.s-logic{background:#fff8e6;border-color:#ffd060}
+.s-action{background:#fff0f0;border-color:#ffa0a0}
+.s-urgency{background:#f0e8ff;border-color:#c0a0f0}
+.slot-dc-icon{font-size:28px;margin-bottom:10px}
+.slot-dc-q{font-size:11px;font-weight:900;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.slot-dc h4{font-size:16px;font-weight:900;color:var(--navy);margin-bottom:6px}
+.slot-dc p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:10px}
+.slot-dc code{font-family:'Courier New',monospace;font-size:12px;
+  background:rgba(255,255,255,.7);border-radius:6px;
+  padding:3px 8px;color:var(--navy);display:block;margin:6px 0}
+.slot-pharm{font-size:12px;color:#007a50;font-weight:700;
+  display:flex;gap:6px;align-items:flex-start;margin-top:8px;
+  background:rgba(6,214,160,.12);border-radius:8px;padding:8px 10px}
+
+/* ━━━ ANNOTATED CODE with STICKY NOTES ━━━ */
+.code-scene{display:flex;gap:0;margin:20px 0;align-items:flex-start;flex-wrap:wrap}
+.code-panel{flex:1;min-width:280px;background:#0f1d3e;border-radius:16px 0 0 16px;
+  overflow:hidden;box-shadow:0 6px 28px rgba(13,45,107,.22)}
+.code-hdr{background:#1a2f56;padding:11px 18px;display:flex;
+  justify-content:space-between;align-items:center}
+.code-hdr span{font-size:11px;font-weight:700;color:#7da8d8;
+  letter-spacing:.1em;text-transform:uppercase}
+.code-lang-badge{background:var(--teal);color:#fff;font-size:10px;
+  padding:3px 10px;border-radius:100px;font-weight:800}
+.code-body{padding:20px 22px;overflow-x:auto}
+.code-body pre{font-family:'Courier New',monospace;font-size:13px;
+  line-height:2;color:#c8d8f8}
+/* syntax colours */
+.kw{color:#7dd6ff;font-weight:700}.str{color:#ffd880}
+.cm{color:#5a7a9a;font-style:italic}.val{color:#a0f0a8}
+/* callout markers in code */
+.callout{display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:900;
+  color:#fff;cursor:pointer;margin-left:6px;transition:all .2s;
+  vertical-align:middle;flex-shrink:0}
+.callout:hover{transform:scale(1.2)}
+.c1{background:#e53935}.c2{background:#f4511e}
+.c3{background:#39a800}.c4{background:#1976d2}
+.c5{background:var(--lav)}.c6{background:#f09a00}
+
+/* sticky notes panel */
+.notes-panel{width:260px;background:#fafbff;border-radius:0 16px 16px 0;
+  border:1.5px solid var(--border);border-left:none;overflow:hidden;
+  display:flex;flex-direction:column}
+.notes-panel-hdr{background:linear-gradient(135deg,var(--navy),var(--teal));
+  color:#fff;padding:11px 16px;font-size:12px;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase}
+.note-item{padding:14px 16px;border-bottom:1.5px solid var(--border);
+  cursor:pointer;transition:all .2s;display:none}
+.note-item.visible{display:block;animation:fadeUp .3s ease}
+.note-item.highlight{background:#fff8d8}
+.note-item:hover{background:#f0f4ff}
+.note-num{width:22px;height:22px;border-radius:50%;font-size:11px;
+  font-weight:900;color:#fff;display:inline-flex;align-items:center;
+  justify-content:center;margin-bottom:8px}
+.note-item h4{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:5px}
+.note-item p{font-size:12px;color:var(--muted);line-height:1.65;font-weight:600}
+.note-item .pharm-tag{font-size:11px;color:#007a50;font-weight:700;
+  background:#e0faf0;border-radius:6px;padding:4px 8px;margin-top:8px;display:block}
+.reveal-btn{background:var(--teal);color:#fff;border:none;
+  border-radius:100px;padding:7px 16px;font-size:12px;font-weight:700;
+  cursor:pointer;font-family:'Nunito',sans-serif;margin:12px 16px;
+  width:calc(100% - 32px);transition:all .2s;display:none}
+.reveal-btn.shown{display:block}
+.reveal-btn:hover{background:var(--navy)}
+@media(max-width:680px){
+  .code-scene{flex-direction:column}
+  .code-panel{border-radius:16px 16px 0 0}
+  .notes-panel{width:100%;border-radius:0 0 16px 16px;border-left:1.5px solid var(--border);border-top:none}
+}
+
+/* ━━━ BIG CONCEPT CARDS (piecemeal intro) ━━━ */
+.concept-reveal{margin:0 0 20px}
+.concept-step{background:var(--card);border-radius:var(--r);border:1.5px solid var(--border);
+  box-shadow:var(--sh);overflow:hidden;margin-bottom:12px}
+.concept-trigger{display:flex;align-items:center;gap:14px;padding:18px 22px;
+  cursor:pointer;transition:all .2s;width:100%;text-align:left;background:none;
+  border:none;font-family:'Nunito',sans-serif}
+.concept-trigger:hover{background:#f4f7ff}
+.concept-trigger-icon{width:38px;height:38px;border-radius:12px;display:flex;
+  align-items:center;justify-content:center;font-size:18px;flex-shrink:0;color:#fff}
+.concept-trigger-text{flex:1}
+.concept-trigger-text h3{font-size:16px;font-weight:800;color:var(--navy)}
+.concept-trigger-text p{font-size:13px;color:var(--muted);font-weight:600}
+.concept-chevron{font-size:18px;color:var(--muted);transition:transform .2s;flex-shrink:0}
+.concept-trigger[aria-expanded="true"] .concept-chevron{transform:rotate(90deg)}
+.concept-body{display:none;padding:0 22px 20px;border-top:1.5px solid var(--border)}
+.concept-body.open{display:block;animation:fadeUp .3s ease}
+
+/* ━━━ URGENCY VISUAL ━━━ */
+.urgency-scale{display:flex;gap:0;border-radius:12px;overflow:hidden;margin:14px 0}
+.u-seg{flex:1;padding:10px 8px;text-align:center;font-size:12px;font-weight:800;color:#fff}
+.u1{background:#4caf50}.u2{background:#ff9800}.u3{background:#f44336}
+.u-label{font-size:10px;display:block;opacity:.85;margin-top:3px;font-weight:600}
+
+/* ━━━ EXERCISES ━━━ */
+.ex-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);
+  border:1.5px solid var(--border);padding:26px 28px;margin-bottom:22px}
+.ex-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.ex-num{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;font-size:18px;font-weight:900;color:#fff;flex-shrink:0}
+.ex-header h3{font-size:17px;font-weight:800;color:var(--navy);line-height:1.3}
+.ex-type{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.08em;
+  text-transform:uppercase;display:block;margin-top:3px}
+.ex-context{background:linear-gradient(135deg,#e6f3f8,#d8edf3);
+  border-left:4px solid var(--teal);border-radius:10px;
+  padding:14px 18px;margin:0 0 16px;font-size:14px;font-weight:600;
+  color:var(--text);line-height:1.75}
+/* MCQ */
+.mcq-opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:13px 18px;
+  border:2px solid var(--border);border-radius:12px;cursor:pointer;
+  transition:all .2s;background:#fff;font-size:15px;font-weight:600;
+  color:var(--text);text-align:left;width:100%;font-family:'Nunito',sans-serif}
+.opt:hover{border-color:var(--teal);background:#f0f9fa}
+.opt-ltr{width:30px;height:30px;border-radius:9px;background:var(--bg);
+  border:2px solid var(--border);display:flex;align-items:center;
+  justify-content:center;font-size:13px;font-weight:900;color:var(--muted);
+  flex-shrink:0;transition:all .2s}
+.opt.correct{border-color:var(--green);background:#e8fdf6}
+.opt.correct .opt-ltr{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong{border-color:var(--coral);background:#fff0f0}
+.opt.wrong .opt-ltr{background:var(--coral);border-color:var(--coral);color:#fff}
+.opt.disabled{cursor:not-allowed;pointer-events:none}
+/* feedback */
+.fb{border-radius:12px;padding:14px 18px;font-size:14px;font-weight:600;
+  display:none;margin-top:14px;animation:fadeUp .3s ease}
+.fb.show{display:flex;gap:12px;align-items:flex-start}
+.fb.ok{background:#e8fdf6;border:1.5px solid var(--green);color:#0a4a30}
+.fb.bad{background:#fff0f0;border:1.5px solid var(--coral);color:#7a1c1c}
+.fb.hint{background:#f3e8ff;border:1.5px solid var(--lav);color:#3a1c60}
+.fb-icon{font-size:20px;flex-shrink:0}
+.fb p{line-height:1.7;margin:0}
+.fb strong{display:block;font-size:15px;margin-bottom:4px}
+/* Matching */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0}
+@media(max-width:560px){.match-grid{grid-template-columns:1fr}}
+.match-col-label{font-size:11px;font-weight:900;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px;padding:0 2px}
+.mi{padding:11px 15px;border-radius:10px;font-size:14px;font-weight:700;
+  margin-bottom:8px;cursor:pointer;border:2px solid transparent;
+  transition:all .2s;user-select:none;line-height:1.4}
+.ml{background:#eef2ff;border-color:#c0ccf0;color:var(--navy)}
+.ml:hover,.ml.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mr{background:#f0fafa;border-color:#b0dde0;color:#003a40}
+.mr:hover{background:#d0f0f4;border-color:var(--teal)}
+.mr.matched{background:var(--green);color:#fff;border-color:var(--green);cursor:default}
+.mr.bad-m{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* Drag */
+.drag-area{padding:16px 18px;background:#f8faff;border-radius:12px;
+  border:1.5px solid var(--border);margin-bottom:12px}
+.drag-sent{font-size:15px;line-height:2.5;font-weight:600;color:var(--text)}
+.blank{display:inline-block;min-width:110px;height:34px;
+  border-bottom:3px dashed var(--teal);background:#eef9fa;border-radius:8px 8px 0 0;
+  padding:2px 12px;vertical-align:middle;font-weight:800;color:var(--teal);
+  cursor:pointer;font-size:14px;text-align:center;line-height:28px;transition:all .2s}
+.blank:empty::before{content:'drop here';color:#aac8cc;font-style:italic;
+  font-size:12px;font-weight:500}
+.blank.ok-blank{background:#e0fdf6;border-color:var(--green);color:#0a4a30}
+.blank.bad-blank{background:#ffe8e8;border-color:var(--coral);color:var(--coral)}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;padding:14px 16px;
+  background:#f0f4ff;border-radius:12px;border:1.5px solid var(--border);margin:12px 0}
+.chip{background:#fff;border:2px solid var(--teal);color:var(--teal);
+  border-radius:100px;padding:6px 18px;font-size:14px;font-weight:700;
+  cursor:grab;transition:all .2s;user-select:none}
+.chip:hover{background:var(--teal);color:#fff;transform:scale(1.04)}
+.chip.used{opacity:.3;cursor:not-allowed;pointer-events:none}
+/* Dropdown fill */
+.fill-block{font-family:'Courier New',monospace;font-size:13.5px;
+  line-height:2.5;background:#f8faff;border-radius:12px;
+  border:1.5px solid var(--border);padding:18px 22px;margin:8px 0;color:#1a2340}
+.fkw{color:#0D2D6B;font-weight:700}
+select.fsel{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M5 7L0 0h10z' fill='%230A7E8C'/%3E%3C/svg%3E") no-repeat right 9px center;
+  border:2px solid var(--teal);border-radius:8px;padding:4px 28px 4px 10px;
+  font-size:13px;font-weight:700;color:var(--navy);cursor:pointer;
+  font-family:'Nunito',sans-serif;vertical-align:middle}
+select.fsel.ok{border-color:var(--green);background-color:#e8fdf6}
+select.fsel.bad{border-color:var(--coral);background-color:#fff0f0}
+/* Action buttons */
+.btn-check{margin-top:16px;background:linear-gradient(135deg,var(--navy),var(--teal));
+  color:#fff;border:none;border-radius:100px;padding:12px 30px;
+  font-size:15px;font-weight:700;cursor:pointer;
+  font-family:'Nunito',sans-serif;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-check:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(13,45,107,.25)}
+.btn-reset{margin-top:10px;margin-left:10px;background:transparent;
+  color:var(--muted);border:2px solid var(--border);border-radius:100px;
+  padding:10px 22px;font-size:14px;font-weight:700;cursor:pointer;
+  font-family:'Nunito',sans-serif;transition:all .2s}
+.btn-reset:hover{border-color:var(--teal);color:var(--teal)}
+
+/* ━━━ SCORE BOARD ━━━ */
+.scoreboard{background:linear-gradient(135deg,var(--navy),var(--teal));
+  color:#fff;border-radius:20px;padding:40px 30px;text-align:center;
+  margin:40px 0;display:none}
+.scoreboard h2{font-size:28px;font-weight:900;margin-bottom:8px}
+.score-big{font-size:72px;font-weight:900;color:var(--yellow);line-height:1}
+.score-stars{font-size:34px;letter-spacing:4px;margin:10px 0}
+.score-msg{font-size:15px;opacity:.9;margin-bottom:20px}
+.score-restart{background:var(--yellow);color:var(--navy);border:none;
+  border-radius:100px;padding:13px 36px;font-size:16px;font-weight:800;
+  cursor:pointer;font-family:'Nunito',sans-serif;margin-top:16px;transition:all .2s}
+.score-restart:hover{transform:scale(1.05)}
+
+/* ━━━ DOWNLOAD ━━━ */
+.dl-bar{text-align:center;padding:28px 0 20px;border-top:2px dashed var(--border);margin-top:36px}
+.dl-bar p{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:14px}
+.dl-btn{display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--coral),var(--orange));
+  color:#fff;border:none;border-radius:100px;padding:14px 32px;
+  font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;
+  transition:all .2s}
+.dl-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,107,107,.35)}
+
+/* ━━━ FOOTER ━━━ */
+footer{background:var(--navy);color:rgba(255,255,255,.75);
+  text-align:center;padding:28px 20px;font-size:13px;font-weight:600}
+footer strong{color:#fff}
+footer a{color:var(--yellow);text-decoration:none}
+
+/* ━━━ DIVIDER ━━━ */
+.rainbow-line{height:3px;border-radius:100px;margin:28px 0;opacity:.4;
+  background:linear-gradient(90deg,var(--navy),var(--teal),var(--green),var(--yellow),var(--coral))}
+
+/* ━━━ PILLS ━━━ */
+.pill{display:inline-block;border-radius:100px;padding:3px 12px;
+  font-size:12px;font-weight:800}
+.pn{background:#e8eeff;color:var(--navy)}.pt{background:#dff5f8;color:var(--teal)}
+.po{background:#fff5e8;color:#b06000}.pg{background:#e0faf0;color:#007a50}
+</style>
+</head>
+<body>
+
+<!-- ==═ HERO ==═ -->
+<div class="hero">
+  <div class="week-tag">📅 Week 6</div>
+  <h1>Arden Syntax &amp;<br><em>Medical Logic Modules</em></h1>
+  <p class="hero-sub">How computers in hospitals automatically check medications for safety — no coding experience needed</p>
+  <div class="hero-credits">
+    <span>📚 Informatics in Pharmacy Practice</span>
+    <span>👩‍🏫 Dr. Samar Melhem</span>
+    <span>🏛️ University of Jordan</span>
+    <span>🎓 5th Year B.Pharm</span>
+  </div>
+  <div class="reassure-badge">✅ No programming experience needed — you will read &amp; interpret, not write code</div>
+</div>
+
+<!-- ==═ STEPPER NAV ==═ -->
+<div class="stepper-bar">
+  <div class="stepper">
+    <button class="step-btn active" onclick="goTo(0)" id="sb0">
+      <span class="step-dot">1</span>Start Here
+    </button>
+    <button class="step-btn" onclick="goTo(1)" id="sb1">
+      <span class="step-dot">2</span>What is Arden?
+    </button>
+    <button class="step-btn" onclick="goTo(2)" id="sb2">
+      <span class="step-dot">3</span>Anatomy of an MLM
+    </button>
+    <button class="step-btn" onclick="goTo(3)" id="sb3">
+      <span class="step-dot">4</span>The 5 Key Slots
+    </button>
+    <button class="step-btn" onclick="goTo(4)" id="sb4">
+      <span class="step-dot">5</span>Read a Real MLM
+    </button>
+    <button class="step-btn" onclick="goTo(5)" id="sb5">
+      <span class="step-dot">6</span>Practice Exercises
+    </button>
+  </div>
+  <div class="mini-prog"><div class="mini-prog-fill" id="miniProg"></div></div>
+</div>
+
+<!-- ========================================
+     PAGE 0 — WELCOME / ORIENTATION
+========================================═= -->
+<div class="page active" id="page0">
+<div class="container">
+
+  <div class="sec-head">
+    <div class="sec-icon ic-n">🏠</div>
+    <div class="sec-head-text">
+      <h2>Welcome to Week 6</h2>
+      <p>Before we start — here's exactly what you will learn and how</p>
+    </div>
+  </div>
+
+  <!-- Orientation card -->
+  <div class="card">
+    <div class="analogy">
+      <div class="analogy-icon">🤔</div>
+      <div>
+        <h3>Have you ever wondered…</h3>
+        <p>When a pharmacist enters a prescription into the hospital computer system, how does the computer automatically warn about a dangerous drug interaction? Or flag that the dose is too high for a patient with kidney problems?<br><br>
+        The answer is <strong>Arden Syntax</strong> — a set of rules written in a special language that the computer understands. Today you'll learn to <em>read and interpret</em> those rules, just like reading a clinical protocol.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- What you WILL and WON'T do -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
+    <div style="background:#e8fdf6;border:2px solid var(--green);border-radius:14px;padding:20px">
+      <div style="font-size:22px;margin-bottom:10px">✅</div>
+      <h3 style="font-size:15px;font-weight:800;color:#0a4a30;margin-bottom:10px">You WILL be able to:</h3>
+      <ul style="list-style:none;font-size:14px;font-weight:600;color:#0a4a30;line-height:2">
+        <li>✔ Read and interpret an MLM rule</li>
+        <li>✔ Identify each part of an MLM</li>
+        <li>✔ Explain what a rule does in plain language</li>
+        <li>✔ Connect MLM rules to real pharmacy scenarios</li>
+      </ul>
+    </div>
+    <div style="background:#fff0f0;border:2px solid var(--coral);border-radius:14px;padding:20px">
+      <div style="font-size:22px;margin-bottom:10px">🚫</div>
+      <h3 style="font-size:15px;font-weight:800;color:#7a1c1c;margin-bottom:10px">You will NOT need to:</h3>
+      <ul style="list-style:none;font-size:14px;font-weight:600;color:#7a1c1c;line-height:2">
+        <li>✘ Write any code from scratch</li>
+        <li>✘ Memorise syntax keywords</li>
+        <li>✘ Programme a computer system</li>
+        <li>✘ Have any IT background</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Learning goals piecemeal -->
+  <div class="card">
+    <h3 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:16px">📌 Learning Objectives — By the end of this module you will:</h3>
+    <div style="display:grid;gap:10px">
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 16px;background:#f4f7ff;border-radius:10px">
+        <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
+        <p style="font-size:14px;font-weight:600;color:var(--text)">Define Arden Syntax and a Medical Logic Module (MLM) in your own words</p>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 16px;background:#f4f7ff;border-radius:10px">
+        <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+        <p style="font-size:14px;font-weight:600;color:var(--text)">Identify and explain the 3 categories of an MLM (Maintenance, Library, Knowledge)</p>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 16px;background:#f4f7ff;border-radius:10px">
+        <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
+        <p style="font-size:14px;font-weight:600;color:var(--text)">Interpret the 5 key knowledge slots: DATA, EVOKE, LOGIC, ACTION, URGENCY</p>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 16px;background:#f4f7ff;border-radius:10px">
+        <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>
+        <p style="font-size:14px;font-weight:600;color:var(--text)">Read a complete pharmacy MLM example and explain it in clinical terms</p>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 16px;background:#f4f7ff;border-radius:10px">
+        <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0">5</div>
+        <p style="font-size:14px;font-weight:600;color:var(--text)">Apply this knowledge to real scenarios: renal dosing alerts, drug interactions, INR monitoring</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- How this module works -->
+  <div class="card" style="background:linear-gradient(135deg,#f8f4ff,#f0e8ff);border-color:#c0a0f0">
+    <h3 style="font-size:16px;font-weight:800;color:var(--lav);margin-bottom:14px">🗺️ How to use this module</h3>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:12px;align-items:center"><span style="font-size:20px">1️⃣</span><p style="font-size:14px;font-weight:600;color:var(--text)">Use the <strong>navigation bar above</strong> to move between sections — or use the Next/Prev buttons at the bottom of each page</p></div>
+      <div style="display:flex;gap:12px;align-items:center"><span style="font-size:20px">2️⃣</span><p style="font-size:14px;font-weight:600;color:var(--text)"><strong>Click on highlighted items</strong> in diagrams and code to reveal sticky-note explanations</p></div>
+      <div style="display:flex;gap:12px;align-items:center"><span style="font-size:20px">3️⃣</span><p style="font-size:14px;font-weight:600;color:var(--text)">Read each concept card fully before moving to the next — they build on each other</p></div>
+      <div style="display:flex;gap:12px;align-items:center"><span style="font-size:20px">4️⃣</span><p style="font-size:14px;font-weight:600;color:var(--text)">Complete the 8 exercises at the end — instant feedback explains every answer</p></div>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <span class="page-counter">Page 1 of 6</span>
+    <button class="nav-btn nav-next" onclick="goTo(1)">What is Arden Syntax? →</button>
+  </div>
+</div>
+</div>
+
+<!-- ========================================
+     PAGE 1 — WHAT IS ARDEN SYNTAX
+========================================═= -->
+<div class="page" id="page1">
+<div class="container">
+
+  <div class="sec-head">
+    <div class="sec-icon ic-t">📖</div>
+    <div class="sec-head-text">
+      <h2>What is Arden Syntax?</h2>
+      <p>The language computers use to make clinical decisions automatically</p>
+    </div>
+  </div>
+
+  <!-- Concept 1 — The problem it solves -->
+  <div class="card">
+    <h3 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:14px">🏥 First — understand the problem it solves</h3>
+    <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:14px">Imagine a large hospital dispensing <strong>1,000+ prescriptions per day</strong>. How can pharmacists make sure every single order is safe for every patient's kidney function, allergies, and other medications?</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0">
+      <div style="background:#fff0f0;border-radius:12px;padding:16px;text-align:center">
+        <div style="font-size:32px;margin-bottom:8px">😰</div>
+        <p style="font-size:13px;font-weight:700;color:var(--coral)">Manual checking is impossible at scale and error-prone</p>
+      </div>
+      <div style="background:#fff8e6;border-radius:12px;padding:16px;text-align:center">
+        <div style="font-size:32px;margin-bottom:8px">💻</div>
+        <p style="font-size:13px;font-weight:700;color:#b05000">Computers can check every order instantly — but need rules</p>
+      </div>
+      <div style="background:#e8fdf6;border-radius:12px;padding:16px;text-align:center">
+        <div style="font-size:32px;margin-bottom:8px">✅</div>
+        <p style="font-size:13px;font-weight:700;color:#0a4a30">Arden Syntax = the standard format for writing those rules</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Definition -->
+  <div class="card">
+    <div class="info-box">
+      <h3>📌 Definition: Arden Syntax</h3>
+      <p><strong>Arden Syntax</strong> is a formal, standardised language — developed at Columbia University and adopted as an <strong>HL7 international standard in 1999</strong> — used to write clinical decision rules that computers can execute automatically.</p>
+      <ul style="margin-top:10px">
+        <li>It was named after the <em>Arden Homestead</em> where the original group met</li>
+        <li>It is used inside <strong>Clinical Decision Support Systems (CDSS)</strong> — the same systems connected to hospital pharmacy software</li>
+        <li>Each individual rule written in Arden Syntax is called a <strong>Medical Logic Module (MLM)</strong></li>
+      </ul>
+    </div>
+
+    <div class="plain-box" style="margin-top:16px">
+      <p>Think of Arden Syntax like the <strong>format</strong> of a clinical protocol — just as every protocol has a Title, Objective, Criteria and Action, every Arden rule (MLM) has its own structured sections. The computer reads these sections and knows exactly what to do.</p>
+    </div>
+  </div>
+
+  <!-- Pharmacy analogy big -->
+  <div class="analogy" style="margin-bottom:20px">
+    <div class="analogy-icon">💊</div>
+    <div>
+      <h3>Pharmacy Protocol Analogy</h3>
+      <p>You already know clinical protocols. Consider this one:<br><br>
+      <strong>"If a patient has CrCl &lt; 30 mL/min AND is prescribed metformin → STOP metformin and alert the prescriber."</strong><br><br>
+      An MLM written in Arden Syntax does exactly this — but automatically, for every patient, every time a prescription is entered. Instead of a pharmacist manually checking, the computer checks within milliseconds.</p>
+    </div>
+  </div>
+
+  <!-- What pharmacy uses Arden for — piecemeal cards -->
+  <div class="card">
+    <h3 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:6px">💊 Where you'll encounter Arden Syntax in pharmacy practice</h3>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px;font-weight:600">Each of these automated alerts is powered by an MLM rule</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+      <div style="background:linear-gradient(135deg,#eef2ff,#e6ecff);border-radius:12px;padding:16px;border:2px solid #c0ccf0">
+        <div style="font-size:24px;margin-bottom:8px">🧪</div>
+        <h4 style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:5px">Renal Dose Adjustment</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Alert fires when a renally-cleared drug (vancomycin, gentamicin, metformin) is prescribed for a patient with low eGFR/CrCl</p>
+      </div>
+      <div style="background:linear-gradient(135deg,#fff8e6,#fff3cc);border-radius:12px;padding:16px;border:2px solid #ffd060">
+        <div style="font-size:24px;margin-bottom:8px">⚠️</div>
+        <h4 style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:5px">Drug–Drug Interaction</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Alert fires when two contraindicated drugs are co-prescribed, e.g., warfarin + aspirin at high dose</p>
+      </div>
+      <div style="background:linear-gradient(135deg,#fff0f0,#ffe8e8);border-radius:12px;padding:16px;border:2px solid #ffa0a0">
+        <div style="font-size:24px;margin-bottom:8px">🩺</div>
+        <h4 style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:5px">INR / TDM Monitoring</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Alert fires when a warfarin patient's INR exceeds 4.0, or a vancomycin trough is outside the therapeutic range</p>
+      </div>
+      <div style="background:linear-gradient(135deg,#e8fdf6,#d0faea);border-radius:12px;padding:16px;border:2px solid #80e8c0">
+        <div style="font-size:24px;margin-bottom:8px">🚨</div>
+        <h4 style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:5px">High-Alert Medications</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Alert fires for unusually high doses of insulin, opioids, or anticoagulants — forces mandatory review before dispensing</p>
+      </div>
+      <div style="background:linear-gradient(135deg,#f0e8ff,#e8d8ff);border-radius:12px;padding:16px;border:2px solid #c0a0f0">
+        <div style="font-size:24px;margin-bottom:8px">🌿</div>
+        <h4 style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:5px">Allergy Cross-Check</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Alert fires when a prescribed drug belongs to the same class as a documented patient allergy (e.g., penicillin allergy → cephalosporin alert)</p>
+      </div>
+      <div style="background:linear-gradient(135deg,#e8f5f8,#d8ecf3);border-radius:12px;padding:16px;border:2px solid #80c8d8">
+        <div style="font-size:24px;margin-bottom:8px">💉</div>
+        <h4 style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:5px">Lab-Result Triggered Alert</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">Alert fires the moment a critical lab value arrives — e.g., serum potassium &lt; 3.0 mmol/L in a patient on digoxin</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box" style="margin-top:4px">
+    <span style="font-size:20px">💡</span>
+    <p><strong>Key point for this module:</strong> You don't need to <em>build</em> these systems. As a pharmacist, you need to <em>understand</em> what they are doing — so you can evaluate alerts critically, explain them to patients and prescribers, and recognise when a rule might be incorrectly calibrated.</p>
+  </div>
+
+  <div class="page-nav">
+    <button class="nav-btn nav-prev" onclick="goTo(0)">← Back</button>
+    <span class="page-counter">Page 2 of 6</span>
+    <button class="nav-btn nav-next" onclick="goTo(2)">Anatomy of an MLM →</button>
+  </div>
+</div>
+</div>
+
+<!-- ========================================
+     PAGE 2 — ANATOMY OF AN MLM
+========================================═= -->
+<div class="page" id="page2">
+<div class="container">
+
+  <div class="sec-head">
+    <div class="sec-icon ic-o">🏗️</div>
+    <div class="sec-head-text">
+      <h2>Anatomy of an MLM</h2>
+      <p>Every Medical Logic Module has the same 3-part structure — like a clinical protocol form</p>
+    </div>
+  </div>
+
+  <!-- Opening analogy -->
+  <div class="card">
+    <p style="font-size:15px;font-weight:600;color:var(--text);line-height:1.8;margin-bottom:14px">Think of an MLM like a <strong>clinical protocol document</strong> divided into 3 sections:</p>
+    <div style="display:flex;flex-direction:column;gap:0;border-radius:14px;overflow:hidden;border:2px solid var(--border)">
+      <div style="background:linear-gradient(135deg,#e8f0ff,#d8e4ff);padding:16px 20px;border-bottom:2px solid var(--border);display:flex;gap:14px;align-items:center">
+        <span style="font-size:28px">📋</span>
+        <div>
+          <p style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin-bottom:2px">Section 1</p>
+          <p style="font-size:16px;font-weight:800;color:var(--navy)">Cover Page — <em>who wrote this, when, for which hospital?</em></p>
+        </div>
+      </div>
+      <div style="background:linear-gradient(135deg,#e0f8f0,#d0f0e8);padding:16px 20px;border-bottom:2px solid var(--border);display:flex;gap:14px;align-items:center">
+        <span style="font-size:28px">📚</span>
+        <div>
+          <p style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#007a60;margin-bottom:2px">Section 2</p>
+          <p style="font-size:16px;font-weight:800;color:var(--navy)">Background &amp; Rationale — <em>why does this rule exist? what evidence supports it?</em></p>
+        </div>
+      </div>
+      <div style="background:linear-gradient(135deg,#fff8e6,#fff0cc);padding:16px 20px;display:flex;gap:14px;align-items:center">
+        <span style="font-size:28px">⚙️</span>
+        <div>
+          <p style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#b05000;margin-bottom:2px">Section 3</p>
+          <p style="font-size:16px;font-weight:800;color:var(--navy)">The Clinical Rule Itself — <em>when does it trigger? what data does it check? what happens?</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive anatomy — click each section to expand -->
+  <div class="card">
+    <h3 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:6px">🔍 Explore each category — click a section to see its slots</h3>
+    <p style="font-size:14px;color:var(--muted);font-weight:600;margin-bottom:18px">In Arden Syntax terminology, these sections are called "categories" and each sub-field is called a "slot"</p>
+
+    <!-- MAINTENANCE -->
+    <div class="mlm-anatomy">
+      <div class="anat-row r-maint" onclick="toggleAnat('a-maint')">
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:4px">Category 1</div>
+          <div style="font-size:18px;font-weight:900;margin-bottom:4px">📋 MAINTENANCE</div>
+          <div style="font-size:13px;opacity:.8;font-weight:600;font-style:italic;margin-bottom:14px">Who wrote this? When? For which hospital? Which version?</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="anat-slot"><span class="dot"></span>title</span>
+            <span class="anat-slot"><span class="dot"></span>filename</span>
+            <span class="anat-slot"><span class="dot"></span>version</span>
+            <span class="anat-slot"><span class="dot"></span>institution</span>
+            <span class="anat-slot"><span class="dot"></span>author</span>
+            <span class="anat-slot"><span class="dot"></span>date</span>
+          </div>
+        </div>
+        <div style="font-size:22px;opacity:.6;flex-shrink:0;margin-top:4px" id="chev-a-maint">▼</div>
+      </div>
+      <div class="anat-expand" id="a-maint">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+          <div style="background:#eef2ff;border-radius:10px;padding:14px">
+            <p style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);margin-bottom:4px">📌 title</p>
+            <p style="font-size:13px;font-weight:700;color:var(--text)">Human-readable name of the rule — what pharmacists see in the alert log</p>
+            <p style="font-size:12px;color:var(--teal);font-weight:700;margin-top:6px;font-family:'Courier New',monospace">e.g. "Vancomycin Renal Dose Alert"</p>
+          </div>
+          <div style="background:#eef2ff;border-radius:10px;padding:14px">
+            <p style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);margin-bottom:4px">📌 version</p>
+            <p style="font-size:13px;font-weight:700;color:var(--text)">Tracks changes over time. Critical for clinical governance — if an alert fires incorrectly, you can trace which version was active</p>
+            <p style="font-size:12px;color:var(--teal);font-weight:700;margin-top:6px;font-family:'Courier New',monospace">e.g. version: 2.1;</p>
+          </div>
+          <div style="background:#eef2ff;border-radius:10px;padding:14px">
+            <p style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);margin-bottom:4px">📌 author</p>
+            <p style="font-size:13px;font-weight:700;color:var(--text)">Who is clinically responsible for this rule? For pharmacy MLMs, this should be a PharmD or clinical pharmacist</p>
+            <p style="font-size:12px;color:var(--teal);font-weight:700;margin-top:6px;font-family:'Courier New',monospace">e.g. author: Dr. Samar Melhem;</p>
+          </div>
+        </div>
+        <div class="tip-box" style="margin-top:14px">
+          <span style="font-size:18px">💡</span>
+          <p>The Maintenance category does <strong>NOT affect how the rule behaves</strong> — it's purely administrative. But it matters for legal accountability, auditing, and keeping rules up-to-date with guidelines.</p>
+        </div>
+      </div>
+
+      <!-- LIBRARY -->
+      <div class="anat-row r-lib" onclick="toggleAnat('a-lib')">
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:4px">Category 2</div>
+          <div style="font-size:18px;font-weight:900;margin-bottom:4px">📚 LIBRARY</div>
+          <div style="font-size:13px;opacity:.8;font-weight:600;font-style:italic;margin-bottom:14px">Why does this rule exist? What is the clinical evidence behind it?</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="anat-slot"><span class="dot"></span>purpose</span>
+            <span class="anat-slot"><span class="dot"></span>explanation</span>
+            <span class="anat-slot"><span class="dot"></span>citations</span>
+          </div>
+        </div>
+        <div style="font-size:22px;opacity:.6;flex-shrink:0;margin-top:4px" id="chev-a-lib">▼</div>
+      </div>
+      <div class="anat-expand" id="a-lib">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+          <div style="background:#e0f8f0;border-radius:10px;padding:14px">
+            <p style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#007a60;margin-bottom:4px">📌 purpose</p>
+            <p style="font-size:13px;font-weight:700;color:var(--text)">One or two sentences: what clinical problem does this rule solve?</p>
+            <p style="font-size:12px;color:var(--teal);font-weight:700;margin-top:6px;font-family:'Courier New',monospace">e.g. "Prevent vancomycin toxicity in patients with renal impairment"</p>
+          </div>
+          <div style="background:#e0f8f0;border-radius:10px;padding:14px">
+            <p style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#007a60;margin-bottom:4px">📌 explanation</p>
+            <p style="font-size:13px;font-weight:700;color:var(--text)">The pharmacological rationale — why this threshold? This is what a pharmacist reads to understand and defend the alert to a prescriber</p>
+          </div>
+          <div style="background:#e0f8f0;border-radius:10px;padding:14px">
+            <p style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#007a60;margin-bottom:4px">📌 citations</p>
+            <p style="font-size:13px;font-weight:700;color:var(--text)">References: ASHP guidelines, BNF, local formulary. Makes the rule evidence-based, not arbitrary</p>
+            <p style="font-size:12px;color:var(--teal);font-weight:700;margin-top:6px;font-family:'Courier New',monospace">e.g. "ASHP 2020 Vancomycin Guidelines"</p>
+          </div>
+        </div>
+        <div class="warn-box" style="margin-top:14px">
+          <span style="font-size:18px">⚠️</span>
+          <p>The Library category is written for <strong>humans, not computers</strong>. A pharmacist being challenged by a prescriber about an alert can look here to explain the evidence behind it. Without good Library documentation, alerts become "black boxes" that no one trusts.</p>
+        </div>
+      </div>
+
+      <!-- KNOWLEDGE -->
+      <div class="anat-row r-know" onclick="toggleAnat('a-know')">
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:4px">Category 3</div>
+          <div style="font-size:18px;font-weight:900;margin-bottom:4px">⚙️ KNOWLEDGE</div>
+          <div style="font-size:13px;opacity:.8;font-weight:600;font-style:italic;margin-bottom:14px">The executable core — what the computer actually reads and runs</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="anat-slot"><span class="dot"></span>type</span>
+            <span class="anat-slot" style="background:rgba(255,209,102,.35);border-color:var(--yellow)">DATA</span>
+            <span class="anat-slot" style="background:rgba(255,209,102,.35);border-color:var(--yellow)">EVOKE</span>
+            <span class="anat-slot" style="background:rgba(255,209,102,.35);border-color:var(--yellow)">LOGIC</span>
+            <span class="anat-slot" style="background:rgba(255,209,102,.35);border-color:var(--yellow)">ACTION</span>
+            <span class="anat-slot" style="background:rgba(255,209,102,.35);border-color:var(--yellow)">URGENCY</span>
+          </div>
+        </div>
+        <div style="font-size:22px;opacity:.6;flex-shrink:0;margin-top:4px" id="chev-a-know">▼</div>
+      </div>
+      <div class="anat-expand" id="a-know">
+        <p style="font-size:14px;font-weight:600;color:var(--muted);margin-bottom:12px">The Knowledge category is where the real logic lives — the 5 slots highlighted in yellow are the most important and are covered in depth on the next page.</p>
+        <div style="background:linear-gradient(135deg,#fff8e6,#fff3cc);border-radius:12px;padding:16px 20px;border:2px solid #ffd060">
+          <p style="font-size:14px;font-weight:700;color:#5a3f00;line-height:1.8">
+            🔑 <strong>Memory trick:</strong> The 5 key Knowledge slots spell <strong>D·E·L·A·U</strong><br>
+            <strong>D</strong>ata — What patient information does the rule need?<br>
+            <strong>E</strong>voke — When does the rule run?<br>
+            <strong>L</strong>ogic — Is the condition true or false?<br>
+            <strong>A</strong>ction — What happens when it fires?<br>
+            <strong>U</strong>rgency — How critical is this alert?
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary table -->
+  <div class="card">
+    <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:14px">📊 Quick Reference — All MLM Slots at a Glance</h3>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:14px">
+        <thead><tr style="background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff">
+          <th style="padding:11px 14px;text-align:left;border-radius:10px 0 0 0">Category</th>
+          <th style="padding:11px 14px;text-align:left">Slot</th>
+          <th style="padding:11px 14px;text-align:left;border-radius:0 10px 0 0">What question does it answer?</th>
+        </tr></thead>
+        <tbody>
+          <tr style="background:#eef2ff"><td rowspan="4" style="padding:9px 14px;font-weight:800;color:var(--navy);border-right:2px solid #d0daff;vertical-align:top">📋 Maintenance</td><td style="padding:9px 14px;font-weight:700">title</td><td style="padding:9px 14px;color:var(--muted)">What is this rule called?</td></tr>
+          <tr style="background:#f4f6ff"><td style="padding:9px 14px;font-weight:700">version / date</td><td style="padding:9px 14px;color:var(--muted)">Which version? Last updated when?</td></tr>
+          <tr style="background:#eef2ff"><td style="padding:9px 14px;font-weight:700">author</td><td style="padding:9px 14px;color:var(--muted)">Who is responsible for this rule?</td></tr>
+          <tr style="background:#f4f6ff"><td style="padding:9px 14px;font-weight:700">institution</td><td style="padding:9px 14px;color:var(--muted)">Which hospital owns this version?</td></tr>
+          <tr style="background:#e8fdf6;border-top:2px solid #80e8c0"><td rowspan="3" style="padding:9px 14px;font-weight:800;color:#007a60;border-right:2px solid #80e8c0;vertical-align:top">📚 Library</td><td style="padding:9px 14px;font-weight:700">purpose</td><td style="padding:9px 14px;color:var(--muted)">Why does this rule exist?</td></tr>
+          <tr style="background:#f0fdf8"><td style="padding:9px 14px;font-weight:700">explanation</td><td style="padding:9px 14px;color:var(--muted)">What is the pharmacological rationale?</td></tr>
+          <tr style="background:#e8fdf6"><td style="padding:9px 14px;font-weight:700">citations</td><td style="padding:9px 14px;color:var(--muted)">What guidelines support the thresholds?</td></tr>
+          <tr style="background:#fff8e6;border-top:2px solid #ffd060"><td rowspan="5" style="padding:9px 14px;font-weight:800;color:#b05000;border-right:2px solid #ffd060;vertical-align:top">⚙️ Knowledge</td><td style="padding:9px 14px;font-weight:700">DATA</td><td style="padding:9px 14px;color:var(--muted)">What patient data does the rule retrieve?</td></tr>
+          <tr style="background:#fffcf0"><td style="padding:9px 14px;font-weight:700">EVOKE</td><td style="padding:9px 14px;color:var(--muted)">When / what triggers this rule to run?</td></tr>
+          <tr style="background:#fff8e6"><td style="padding:9px 14px;font-weight:700">LOGIC</td><td style="padding:9px 14px;color:var(--muted)">Is the condition met? (IF…THEN)</td></tr>
+          <tr style="background:#fffcf0"><td style="padding:9px 14px;font-weight:700">ACTION</td><td style="padding:9px 14px;color:var(--muted)">What does the system do when the rule fires?</td></tr>
+          <tr style="background:#fff8e6"><td style="padding:9px 14px;font-weight:700">URGENCY</td><td style="padding:9px 14px;color:var(--muted)">How critical is this? (1–99 scale)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <button class="nav-btn nav-prev" onclick="goTo(1)">← Back</button>
+    <span class="page-counter">Page 3 of 6</span>
+    <button class="nav-btn nav-next" onclick="goTo(3)">The 5 Key Slots →</button>
+  </div>
+</div>
+</div>
+
+<!-- ========================================
+     PAGE 3 — THE 5 KEY KNOWLEDGE SLOTS
+========================================═= -->
+<div class="page" id="page3">
+<div class="container">
+
+  <div class="sec-head">
+    <div class="sec-icon ic-g">⚙️</div>
+    <div class="sec-head-text">
+      <h2>The 5 Key Knowledge Slots</h2>
+      <p>These are the slots inside the Knowledge category that make the rule "think" — learn each one individually</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span style="font-size:20px">💡</span>
+    <p>Each slot answers a simple question. Read each card and focus on the <strong>question it answers</strong>, not the code syntax. Think of yourself as a clinical pharmacist reading a protocol — what does each section tell you?</p>
+  </div>
+
+  <!-- D — DATA -->
+  <div class="card" style="border-left:5px solid #1976d2">
+    <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:14px">
+      <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#1976d2,#42a5f5);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0">🗃️</div>
+      <div>
+        <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:#1976d2;margin-bottom:3px">Slot 1 — DATA</div>
+        <h3 style="font-size:18px;font-weight:900;color:var(--navy)">Question: What patient information does the rule need?</h3>
+      </div>
+    </div>
+    <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:14px">Before a rule can make a decision, it needs to fetch the relevant patient data from the hospital records. The DATA slot declares exactly what information to retrieve — and stores it in a named variable the rule can use later.</p>
+    <div style="background:#eef2ff;border-radius:12px;padding:16px 20px;font-family:'Courier New',monospace;font-size:14px;color:var(--navy);margin-bottom:14px;line-height:2">
+      <span style="color:#1976d2;font-weight:700">data:</span><br>
+      &nbsp;&nbsp;crcl &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#0A7E8C;font-weight:700">:= read last</span> {creatinine_clearance};<br>
+      &nbsp;&nbsp;drug_order <span style="color:#0A7E8C;font-weight:700">:= read last</span> {new_medication_order <span style="color:#0A7E8C;font-weight:700">where</span> drug = <span style="color:#b05000">"vancomycin"</span>};
+    </div>
+    <div class="plain-box">
+      <p>"Go to this patient's medical record. Find their most recent creatinine clearance result. Also find whether a new vancomycin order has just been entered. Store both pieces of information so the rule can use them."</p>
+    </div>
+    <div class="tip-box" style="margin-top:12px">
+      <span style="font-size:18px">🧪</span>
+      <p><strong>read last</strong> = fetch the most recent value. <strong>read last 3</strong> = fetch the 3 most recent values. <strong>read within 24 hours</strong> = only look at the past 24 hours — very useful for acute monitoring like INR or serum drug levels.</p>
+    </div>
+  </div>
+
+  <!-- E — EVOKE -->
+  <div class="card" style="border-left:5px solid var(--green)">
+    <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:14px">
+      <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--green),#00c896);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0">📡</div>
+      <div>
+        <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--green);margin-bottom:3px">Slot 2 — EVOKE</div>
+        <h3 style="font-size:18px;font-weight:900;color:var(--navy)">Question: When should this rule run?</h3>
+      </div>
+    </div>
+    <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:14px">The EVOKE slot is the trigger. Without it, the computer would have no idea when to run the rule. It defines the <strong>event or time</strong> that wakes the MLM up and starts it running.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0">
+      <div style="background:#e8fdf6;border:2px solid #80e8c0;border-radius:10px;padding:12px">
+        <p style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#007a50;margin-bottom:5px">Event Trigger</p>
+        <p style="font-family:'Courier New',monospace;font-size:12px;color:var(--navy);margin-bottom:6px;font-weight:700">event {medication_order_entered}</p>
+        <p style="font-size:12px;color:var(--muted);font-weight:600">Fires every time ANY medication order is entered into the system</p>
+      </div>
+      <div style="background:#e8fdf6;border:2px solid #80e8c0;border-radius:10px;padding:12px">
+        <p style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#007a50;margin-bottom:5px">Lab Result Trigger</p>
+        <p style="font-family:'Courier New',monospace;font-size:12px;color:var(--navy);margin-bottom:6px;font-weight:700">event {lab_result_received}</p>
+        <p style="font-size:12px;color:var(--muted);font-weight:600">Fires the moment a new lab value arrives — useful for INR, drug levels, electrolytes</p>
+      </div>
+      <div style="background:#e8fdf6;border:2px solid #80e8c0;border-radius:10px;padding:12px">
+        <p style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#007a50;margin-bottom:5px">Time Trigger</p>
+        <p style="font-family:'Courier New',monospace;font-size:12px;color:var(--navy);margin-bottom:6px;font-weight:700">every 24 hours</p>
+        <p style="font-size:12px;color:var(--muted);font-weight:600">Scheduled rule — runs once daily, e.g., to check all warfarin patients' INR at 8am</p>
+      </div>
+    </div>
+    <div class="plain-box">
+      <p>"This rule wakes up every single time a medication order is entered into the system. At that exact moment, it starts checking the patient's data."</p>
+    </div>
+  </div>
+
+  <!-- L — LOGIC -->
+  <div class="card" style="border-left:5px solid var(--yellow)">
+    <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:14px">
+      <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--yellow),#ffaa00);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0">⚖️</div>
+      <div>
+        <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:#b08000;margin-bottom:3px">Slot 3 — LOGIC</div>
+        <h3 style="font-size:18px;font-weight:900;color:var(--navy)">Question: Is the condition met? (TRUE or FALSE)</h3>
+      </div>
+    </div>
+    <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:14px">The LOGIC slot contains the IF–THEN clinical conditions. It takes the data retrieved in the DATA slot and evaluates whether specific conditions are true. If all conditions are TRUE, it sets the conclusion to "true" — which triggers the ACTION slot.</p>
+    <div style="background:#fff8e6;border-radius:12px;padding:16px 20px;font-family:'Courier New',monospace;font-size:14px;color:var(--navy);margin-bottom:14px;line-height:2.2;border:2px solid #ffd060">
+      <span style="color:#b08000;font-weight:700">logic:</span><br>
+      &nbsp;&nbsp;<span style="color:#b05000;font-weight:700">conclude</span> <span style="color:var(--green);font-weight:700">true</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#b05000;font-weight:700">if</span> &nbsp;drug_order <span style="color:#b05000;font-weight:700">is not null</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#b05000;font-weight:700">and</span> crcl <span style="color:#b05000;font-weight:700">&lt;</span> <span style="color:var(--green);font-weight:700">50</span><span style="color:#888;font-style:italic">&nbsp;&nbsp;/* mL/min */</span>;
+    </div>
+    <div class="plain-box">
+      <p>"Check: <strong>(1)</strong> Was vancomycin actually ordered? AND <strong>(2)</strong> Is the patient's creatinine clearance below 50 mL/min? If BOTH are true → fire the alert. If EITHER is false → do nothing."</p>
+    </div>
+    <div style="background:#e8fdf6;border-radius:10px;padding:14px 18px;margin-top:12px">
+      <p style="font-size:14px;font-weight:700;color:#0a4a30">🔑 The word <strong>conclude true</strong> is Arden Syntax's way of saying "Yes, this condition is met — fire the ACTION." If the logic evaluates to false, <strong>nothing happens</strong> and the patient is not alerted.</p>
+    </div>
+  </div>
+
+  <!-- A — ACTION -->
+  <div class="card" style="border-left:5px solid var(--coral)">
+    <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:14px">
+      <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--coral),#ff9a5c);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0">📢</div>
+      <div>
+        <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--coral);margin-bottom:3px">Slot 4 — ACTION</div>
+        <h3 style="font-size:18px;font-weight:900;color:var(--navy)">Question: What does the system do when the rule fires?</h3>
+      </div>
+    </div>
+    <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:14px">When LOGIC concludes "true", the ACTION slot tells the system what to do. This is where the actual alert message, recommendation, or automatic action is defined.</p>
+    <div style="background:#fff0f0;border-radius:12px;padding:16px 20px;font-family:'Courier New',monospace;font-size:14px;color:var(--navy);margin-bottom:14px;line-height:2.2;border:2px solid #ffa0a0">
+      <span style="color:var(--coral);font-weight:700">action:</span><br>
+      &nbsp;&nbsp;<span style="color:#b05000;font-weight:700">write</span> <span style="color:#007a60">"⚠️ RENAL ALERT: CrCl = "</span> || crcl || <span style="color:#007a60">" mL/min.</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#007a60">Vancomycin dose adjustment required.</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#007a60">Review ASHP 2020 dosing table.</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#007a60">Contact prescriber before dispensing."</span>;
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0">
+      <div style="background:#fff8e6;border-radius:10px;padding:12px;text-align:center">
+        <div style="font-size:22px;margin-bottom:6px">💬</div>
+        <p style="font-size:13px;font-weight:700;color:var(--text)">Alert message on screen</p>
+      </div>
+      <div style="background:#fff8e6;border-radius:10px;padding:12px;text-align:center">
+        <div style="font-size:22px;margin-bottom:6px">📲</div>
+        <p style="font-size:13px;font-weight:700;color:var(--text)">Automatic notification to pharmacist's device</p>
+      </div>
+      <div style="background:#fff8e6;border-radius:10px;padding:12px;text-align:center">
+        <div style="font-size:22px;margin-bottom:6px">📋</div>
+        <p style="font-size:13px;font-weight:700;color:var(--text)">Suggestion for alternative dosing or drug</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- U — URGENCY -->
+  <div class="card" style="border-left:5px solid var(--lav)">
+    <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:14px">
+      <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--lav),#c77dff);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0">🔥</div>
+      <div>
+        <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--lav);margin-bottom:3px">Slot 5 — URGENCY</div>
+        <h3 style="font-size:18px;font-weight:900;color:var(--navy)">Question: How critical is this alert? (Scale 1–99)</h3>
+      </div>
+    </div>
+    <p style="font-size:15px;color:var(--text);line-height:1.8;margin-bottom:16px">The urgency slot determines how prominently the alert is displayed and whether the user can dismiss it without action (soft-stop) or must respond before proceeding (hard-stop).</p>
+    <div style="display:flex;gap:0;border-radius:12px;overflow:hidden;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.1)">
+      <div style="flex:1;background:#4caf50;padding:14px 12px;text-align:center">
+        <div style="font-size:22px;font-weight:900;color:#fff;margin-bottom:3px">1–49</div>
+        <div style="font-size:12px;font-weight:800;color:rgba(255,255,255,.9)">Informational</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.75);margin-top:4px;font-weight:600">Soft reminder, easily dismissed</div>
+      </div>
+      <div style="flex:1;background:#ff9800;padding:14px 12px;text-align:center">
+        <div style="font-size:22px;font-weight:900;color:#fff;margin-bottom:3px">50–74</div>
+        <div style="font-size:12px;font-weight:800;color:rgba(255,255,255,.9)">Advisory</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.75);margin-top:4px;font-weight:600">Requires one-click acknowledgement</div>
+      </div>
+      <div style="flex:1;background:#f57c00;padding:14px 12px;text-align:center">
+        <div style="font-size:22px;font-weight:900;color:#fff;margin-bottom:3px">75–89</div>
+        <div style="font-size:12px;font-weight:800;color:rgba(255,255,255,.9)">Soft-Stop</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.75);margin-top:4px;font-weight:600">Can override with justification</div>
+      </div>
+      <div style="flex:1;background:#d32f2f;padding:14px 12px;text-align:center;border-radius:0 12px 12px 0">
+        <div style="font-size:22px;font-weight:900;color:#fff;margin-bottom:3px">90–99</div>
+        <div style="font-size:12px;font-weight:800;color:rgba(255,255,255,.9)">Hard-Stop</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.75);margin-top:4px;font-weight:600">Must consult before dispensing</div>
+      </div>
+    </div>
+    <div class="plain-box">
+      <p>A vancomycin renal alert might be <strong>urgency: 85</strong> — a soft-stop. The pharmacist sees a prominent warning but can override with clinical justification. A known allergy alert might be <strong>urgency: 95</strong> — a hard-stop that blocks dispensing until a senior clinician reviews.</p>
+    </div>
+  </div>
+
+  <!-- D-E-L-A-U summary -->
+  <div style="background:linear-gradient(135deg,var(--navy),#1a4a8a);border-radius:16px;padding:26px 28px;margin:20px 0;color:#fff">
+    <h3 style="font-size:17px;font-weight:800;margin-bottom:16px;color:var(--yellow)">🧠 D·E·L·A·U — Your 5-Slot Summary</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+      <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:12px;text-align:center">
+        <div style="font-size:24px;font-weight:900;color:var(--yellow);margin-bottom:4px">D</div>
+        <div style="font-size:13px;font-weight:800">DATA</div>
+        <div style="font-size:11px;opacity:.75;margin-top:3px">What info to get from patient records?</div>
+      </div>
+      <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:12px;text-align:center">
+        <div style="font-size:24px;font-weight:900;color:var(--yellow);margin-bottom:4px">E</div>
+        <div style="font-size:13px;font-weight:800">EVOKE</div>
+        <div style="font-size:11px;opacity:.75;margin-top:3px">When does the rule trigger?</div>
+      </div>
+      <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:12px;text-align:center">
+        <div style="font-size:24px;font-weight:900;color:var(--yellow);margin-bottom:4px">L</div>
+        <div style="font-size:13px;font-weight:800">LOGIC</div>
+        <div style="font-size:11px;opacity:.75;margin-top:3px">Is the condition true or false?</div>
+      </div>
+      <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:12px;text-align:center">
+        <div style="font-size:24px;font-weight:900;color:var(--yellow);margin-bottom:4px">A</div>
+        <div style="font-size:13px;font-weight:800">ACTION</div>
+        <div style="font-size:11px;opacity:.75;margin-top:3px">What happens when it fires?</div>
+      </div>
+      <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:12px;text-align:center">
+        <div style="font-size:24px;font-weight:900;color:var(--yellow);margin-bottom:4px">U</div>
+        <div style="font-size:13px;font-weight:800">URGENCY</div>
+        <div style="font-size:11px;opacity:.75;margin-top:3px">How critical is this alert?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <button class="nav-btn nav-prev" onclick="goTo(2)">← Back</button>
+    <span class="page-counter">Page 4 of 6</span>
+    <button class="nav-btn nav-next" onclick="goTo(4)">Read a Real MLM →</button>
+  </div>
+</div>
+</div>
+
+<!-- ========================================
+     PAGE 4 — READ A REAL MLM (annotated + sticky notes)
+========================================═= -->
+<div class="page" id="page4">
+<div class="container">
+
+  <div class="sec-head">
+    <div class="sec-icon ic-c">💊</div>
+    <div class="sec-head-text">
+      <h2>Reading a Real MLM</h2>
+      <p>Vancomycin renal dose alert — every line explained with sticky notes</p>
+    </div>
+  </div>
+
+  <div class="info-box" style="margin-bottom:20px">
+    <h3>📋 The Clinical Scenario</h3>
+    <p>A hospital pharmacist has written an MLM to automatically alert the pharmacy team when <strong>vancomycin is prescribed for a patient whose creatinine clearance (CrCl) is below 50 mL/min</strong>. Vancomycin is renally eliminated — in patients with poor kidney function, standard doses accumulate and become nephrotoxic.</p>
+    <p style="margin-top:10px"><strong>👉 Your task:</strong> Click the numbered callout markers <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#e53935;color:#fff;font-size:11px;font-weight:900;vertical-align:middle">1</span> in the code to reveal sticky notes explaining each part.</p>
+  </div>
+
+  <!-- THE CODE + STICKY NOTES SIDE BY SIDE -->
+  <div class="code-scene">
+    <div class="code-panel">
+      <div class="code-hdr">
+        <span>vancomycin_renal_alert.mlm</span>
+        <span class="code-lang-badge">Arden Syntax v2.9</span>
+      </div>
+      <div class="code-body">
+        <pre>
+<span class="cm">/* ==== MAINTENANCE CATEGORY ==== */</span>
+<span class="kw">maintenance:</span>
+  <span class="kw">title:</span>     <span class="str">Vancomycin Renal Dose Alert</span>;
+  <span class="kw">filename:</span>  <span class="str">vanco_renal_alert</span>;
+  <span class="kw">version:</span>   <span class="val">2.1</span>;<span onclick="revealNote('n1')" class="callout c1" title="Click to explain">1</span>
+  <span class="kw">institution:</span> <span class="str">University of Jordan Hospital</span>;
+  <span class="kw">author:</span>    <span class="str">Dr. Samar Melhem</span>;
+  <span class="kw">date:</span>      <span class="val">2025-09-01</span>;<span onclick="revealNote('n2')" class="callout" style="background:#1565c0" title="Click to explain">2</span>
+
+<span class="cm">/* ==== LIBRARY CATEGORY ==== */</span>
+<span class="kw">library:</span>
+  <span class="kw">purpose:</span>   <span class="str">Prevent vancomycin toxicity in patients
+             with renal impairment (CrCl &lt; 50)</span>;<span onclick="revealNote('n3')" class="callout" style="background:#2e7d32" title="Click to explain">3</span>
+  <span class="kw">explanation:</span>
+    <span class="str">Vancomycin is exclusively renally eliminated.
+    Standard q12h dosing accumulates in patients
+    with CrCl &lt; 50 mL/min, causing nephrotoxicity.
+    Extended intervals (q24–48h) are required.</span>;
+  <span class="kw">citations:</span> <span class="str">ASHP Vancomycin Guidelines 2020</span>;<span onclick="revealNote('n4')" class="callout" style="background:#00695c" title="Click to explain">4</span>
+
+<span class="cm">/* ==== KNOWLEDGE CATEGORY ==== */</span>
+<span class="kw">knowledge:</span>
+  <span class="kw">type:</span>     <span class="str">data-driven</span>;
+
+  <span class="kw">data:</span><span onclick="revealNote('n5')" class="callout" style="background:#1565c0" title="Click to explain">5</span>
+    crcl       <span class="kw">:= read last</span> {creatinine_clearance};
+    vanco_order <span class="kw">:= read last</span> {new_medication_order
+                 <span class="kw">where</span> drug = <span class="str">"vancomycin"</span>};
+
+  <span class="kw">evoke:</span><span onclick="revealNote('n6')" class="callout" style="background:#39a800" title="Click to explain">6</span>
+    <span class="kw">event</span> {medication_order_entered};
+
+  <span class="kw">logic:</span><span onclick="revealNote('n7')" class="callout" style="background:#e65100" title="Click to explain">7</span>
+    <span class="kw">conclude</span> <span class="val">true</span>
+      <span class="kw">if</span>  vanco_order <span class="kw">is not null</span>
+      <span class="kw">and</span> crcl <span class="kw">&lt;</span> <span class="val">50</span>;
+
+  <span class="kw">action:</span><span onclick="revealNote('n8')" class="callout" style="background:#b71c1c" title="Click to explain">8</span>
+    <span class="kw">write</span> <span class="str">"⚠ RENAL ALERT: CrCl = "</span>
+          || crcl ||
+          <span class="str">" mL/min. Dose adjustment required.
+           Review ASHP 2020. Contact prescriber."</span>;
+
+  <span class="kw">urgency:</span> <span class="val">85</span>;<span onclick="revealNote('n9')" class="callout" style="background:#6a1b9a" title="Click to explain">9</span>
+<span class="kw">end:</span>
+</pre>
+      </div>
+    </div>
+
+    <!-- Sticky notes panel -->
+    <div class="notes-panel">
+      <div class="notes-panel-hdr">📌 Sticky Notes — click a number in the code</div>
+      <div style="padding:12px 14px;font-size:12px;color:var(--muted);font-weight:600;font-style:italic;border-bottom:1px solid var(--border)" id="notes-hint">
+        ☝️ Click any circled number in the code to see the explanation here
+      </div>
+
+      <div class="note-item" id="n1">
+        <div class="note-num" style="background:#e53935">1</div>
+        <h4>version: 2.1</h4>
+        <p>This is version 2.1 of this rule. Like a drug guideline that gets updated, MLMs are versioned. If the alert fires incorrectly, investigators can check which version was active on a given date — essential for clinical governance.</p>
+        <span class="pharm-tag">🏥 Pharmacy relevance: if a patient is harmed by an incorrect alert, the version number provides accountability trail</span>
+      </div>
+      <div class="note-item" id="n2">
+        <div class="note-num" style="background:#1565c0">2</div>
+        <h4>date: 2025-09-01</h4>
+        <p>The date this version was last validated against clinical guidelines. Outdated MLMs can be dangerous — ASHP guidelines updated their vancomycin recommendations in 2020, so any MLM written before 2020 would need review.</p>
+        <span class="pharm-tag">🏥 Pharmacy relevance: pharmacists should periodically audit MLM dates against current guideline versions</span>
+      </div>
+      <div class="note-item" id="n3">
+        <div class="note-num" style="background:#2e7d32">3</div>
+        <h4>purpose: — The "Why"</h4>
+        <p>This is the Library category — written for humans, not computers. If a prescriber questions an alert, the pharmacist opens this section to explain clearly: "This alert exists because vancomycin accumulates in renal impairment and causes nephrotoxicity." Evidence-based, defensible.</p>
+        <span class="pharm-tag">🏥 Pharmacy relevance: this is what you'd say to a doctor who asks "why is the computer blocking my order?"</span>
+      </div>
+      <div class="note-item" id="n4">
+        <div class="note-num" style="background:#00695c">4</div>
+        <h4>citations — Evidence Foundation</h4>
+        <p>The threshold of CrCl &lt; 50 mL/min comes from the ASHP 2020 vancomycin guidelines. This citation makes the rule evidence-based rather than arbitrary. Without citations, alert thresholds could be set incorrectly and harm patients.</p>
+        <span class="pharm-tag">🏥 Pharmacy relevance: you can look up this reference to verify the threshold is still current</span>
+      </div>
+      <div class="note-item" id="n5">
+        <div class="note-num" style="background:#1565c0">5</div>
+        <h4>data: — Fetching Patient Data</h4>
+        <p><strong>crcl</strong> = go to patient records, get the most recent CrCl result.<br><strong>vanco_order</strong> = check if a new vancomycin order was just entered.<br>The rule stores both as named variables to use in the LOGIC step. <strong>read last</strong> means "the most recent value only."</p>
+        <span class="pharm-tag">🏥 If a patient has no recent CrCl on file, the variable is "null" — the rule may not fire, which is itself a safety concern</span>
+      </div>
+      <div class="note-item" id="n6">
+        <div class="note-num" style="background:#39a800">6</div>
+        <h4>evoke: — The Trigger</h4>
+        <p>The rule wakes up every time <strong>any</strong> medication order is entered. At that moment, it checks: was vancomycin ordered? If yes, it proceeds to check the renal function. If no, it stops immediately without doing anything — very efficient.</p>
+        <span class="pharm-tag">🏥 Pharmacy relevance: the EVOKE slot explains why you sometimes see alerts appear the moment you press "submit" on a prescription</span>
+      </div>
+      <div class="note-item" id="n7">
+        <div class="note-num" style="background:#e65100">7</div>
+        <h4>logic: — The Clinical Decision</h4>
+        <p><strong>conclude true if</strong> (vancomycin was ordered) AND (CrCl &lt; 50). Both conditions must be true simultaneously. If only vancomycin is ordered with normal CrCl → no alert. If CrCl is low but vancomycin was NOT ordered → no alert.</p>
+        <span class="pharm-tag">🏥 This "AND" logic prevents false positives — the alert only fires when both clinical conditions are genuinely met</span>
+      </div>
+      <div class="note-item" id="n8">
+        <div class="note-num" style="background:#b71c1c">8</div>
+        <h4>action: — The Alert Message</h4>
+        <p>When logic = true, the system displays this message on screen. The <strong>|| crcl ||</strong> syntax inserts the patient's actual CrCl value into the message — so the pharmacist sees: "CrCl = 28 mL/min" (not just a generic warning). This makes the alert clinically actionable.</p>
+        <span class="pharm-tag">🏥 Good alert messages include the actual lab value — generic alerts get ignored (alert fatigue)</span>
+      </div>
+      <div class="note-item" id="n9">
+        <div class="note-num" style="background:#6a1b9a">9</div>
+        <h4>urgency: 85 — Soft-Stop</h4>
+        <p>Score 85 = Soft-Stop level. The alert is prominent and requires acknowledgement, but a pharmacist or prescriber can override with documented clinical justification. If this were urgency 95, no one could proceed without a senior review — appropriate for absolute contraindications.</p>
+        <span class="pharm-tag">🏥 Urgency calibration is a clinical judgment — too high = alert fatigue, too low = alerts get ignored</span>
+      </div>
+
+      <button class="reveal-btn" id="revealAll" onclick="revealAllNotes()">📌 Show All Notes</button>
+    </div>
+  </div>
+
+  <!-- How to read it in plain language -->
+  <div class="card" style="margin-top:20px">
+    <h3 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:14px">📝 How to "Translate" Any MLM into Plain Language</h3>
+    <p style="font-size:15px;color:var(--muted);font-weight:600;margin-bottom:16px">Use this framework when reading any MLM in an exam or clinical setting:</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:14px;padding:12px 16px;background:#f4f7ff;border-radius:10px;align-items:flex-start">
+        <span style="font-size:20px;flex-shrink:0">📋</span>
+        <div><strong style="color:var(--navy)">Maintenance:</strong> <span style="font-size:14px;color:var(--muted)">"This rule is called [title], written by [author] at [institution], last updated [date]. We are looking at version [x]."</span></div>
+      </div>
+      <div style="display:flex;gap:14px;padding:12px 16px;background:#e8fdf6;border-radius:10px;align-items:flex-start">
+        <span style="font-size:20px;flex-shrink:0">📚</span>
+        <div><strong style="color:var(--navy)">Library:</strong> <span style="font-size:14px;color:var(--muted)">"This rule exists because [purpose]. The clinical rationale is [explanation]. It is based on [citations]."</span></div>
+      </div>
+      <div style="display:flex;gap:14px;padding:12px 16px;background:#fff8e6;border-radius:10px;align-items:flex-start">
+        <span style="font-size:20px;flex-shrink:0">⚙️</span>
+        <div><strong style="color:var(--navy)">Knowledge:</strong> <span style="font-size:14px;color:var(--muted)">"The rule fires whenever [EVOKE]. It retrieves [DATA]. It checks whether [LOGIC condition]. If true, it [ACTION] with urgency [x]."</span></div>
+      </div>
+    </div>
+
+    <div class="plain-box" style="margin-top:16px">
+      <p><strong>Example translation of the vancomycin MLM above:</strong><br>
+      "This rule (version 2.1, authored by Dr. Samar Melhem, validated 2025) fires every time a medication order is entered. It retrieves the patient's latest CrCl and checks for a new vancomycin order. If vancomycin is prescribed AND CrCl is below 50 mL/min, it displays a renal alert message including the actual CrCl value, requiring pharmacist acknowledgement before dispensing proceeds."</p>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <button class="nav-btn nav-prev" onclick="goTo(3)">← Back</button>
+    <span class="page-counter">Page 5 of 6</span>
+    <button class="nav-btn nav-next" onclick="goTo(5)">Practice Exercises →</button>
+  </div>
+</div>
+</div>
+
+<!-- ========================================
+     PAGE 5 — EXERCISES
+========================================═= -->
+<div class="page" id="page5">
+<div class="container">
+
+  <div class="sec-head">
+    <div class="sec-icon ic-l">✏️</div>
+    <div class="sec-head-text">
+      <h2>Practice Exercises</h2>
+      <p>8 activities — instant feedback with full explanations after every answer</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span style="font-size:20px">💡</span>
+    <p>All answers can be found in the content pages. If you're unsure, go back and re-read the relevant section — especially the <strong>D·E·L·A·U</strong> slot cards and the anatomy diagram. Your score appears once all 8 are complete.</p>
+  </div>
+
+  <!-- ── Q1 MCQ ── -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--navy),var(--teal))">1</div>
+      <div>
+        <h3>What is a Medical Logic Module (MLM)?</h3>
+        <span class="ex-type">🔘 Multiple Choice</span>
+      </div>
+    </div>
+    <div class="ex-context">A hospital pharmacist says: "We have an MLM that checks every new order for drug interactions." In simple terms, what is the MLM they are referring to?</div>
+    <div class="mcq-opts" id="q1">
+      <button class="opt" onclick="doMCQ('q1',this,false,'A')"><span class="opt-ltr">A</span>A database table that stores patient diagnoses and medication history</button>
+      <button class="opt" onclick="doMCQ('q1',this,true,'B')"><span class="opt-ltr">B</span>A self-contained, computer-readable rule that encodes one piece of clinical knowledge and can fire automatically</button>
+      <button class="opt" onclick="doMCQ('q1',this,false,'C')"><span class="opt-ltr">C</span>A hospital network protocol for transmitting lab results between departments</button>
+      <button class="opt" onclick="doMCQ('q1',this,false,'D')"><span class="opt-ltr">D</span>A pharmacist's manual checklist printed at the beginning of each shift</button>
+    </div>
+    <div class="fb" id="fb-q1"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- ── Q2 MCQ ── -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,#007a60,var(--green))">2</div>
+      <div>
+        <h3>Which slot defines WHEN the MLM runs?</h3>
+        <span class="ex-type">🔘 Multiple Choice</span>
+      </div>
+    </div>
+    <div class="ex-context">Recall the D·E·L·A·U framework. Each slot answers a specific question. One of them answers "When does this rule run?" — which slot is it?</div>
+    <div class="mcq-opts" id="q2">
+      <button class="opt" onclick="doMCQ('q2',this,false,'A')"><span class="opt-ltr">A</span>DATA — it fetches the information that triggers the rule</button>
+      <button class="opt" onclick="doMCQ('q2',this,false,'B')"><span class="opt-ltr">B</span>ACTION — the action defines what happens, so it also controls when</button>
+      <button class="opt" onclick="doMCQ('q2',this,true,'C')"><span class="opt-ltr">C</span>EVOKE — it specifies the event or schedule that triggers the MLM to execute</button>
+      <button class="opt" onclick="doMCQ('q2',this,false,'D')"><span class="opt-ltr">D</span>LOGIC — the IF condition is what starts the rule</button>
+    </div>
+    <div class="fb" id="fb-q2"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- ── Q3 CLINICAL MCQ ── -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--coral),var(--orange))">3</div>
+      <div>
+        <h3>Clinical Scenario — Where is the alert message?</h3>
+        <span class="ex-type">🔘 Clinical Application MCQ</span>
+      </div>
+    </div>
+    <div class="ex-context">
+      A clinical pharmacist has written an MLM for gentamicin. When the rule fires, the pharmacist's screen shows:<br><br>
+      <em style="color:var(--coral);font-weight:700">"⚠️ GENTAMICIN ALERT: eGFR = 24 mL/min/1.73m². Gentamicin contraindicated in severe renal impairment. Consider alternative antibiotic — contact prescriber immediately."</em><br><br>
+      In which MLM slot was this message written?
+    </div>
+    <div class="mcq-opts" id="q3">
+      <button class="opt" onclick="doMCQ('q3',this,false,'A')"><span class="opt-ltr">A</span>LOGIC slot — this is the condition that was evaluated</button>
+      <button class="opt" onclick="doMCQ('q3',this,false,'B')"><span class="opt-ltr">B</span>DATA slot — the message contains patient data so it lives here</button>
+      <button class="opt" onclick="doMCQ('q3',this,true,'C')"><span class="opt-ltr">C</span>ACTION slot — it contains the alert text displayed when the logic fires</button>
+      <button class="opt" onclick="doMCQ('q3',this,false,'D')"><span class="opt-ltr">D</span>PURPOSE slot in the Library category</button>
+    </div>
+    <div class="fb" id="fb-q3"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- ── Q4 MATCHING ── -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--lav),#c77dff)">4</div>
+      <div>
+        <h3>Match Each Slot to What It Does</h3>
+        <span class="ex-type">🔗 Matching — click a left item then click its match on the right</span>
+      </div>
+    </div>
+    <div class="ex-context">Each MLM slot answers a specific question. Match the slot name (left) to the question it answers (right). Think through each one using the D·E·L·A·U framework.</div>
+    <div class="match-grid">
+      <div>
+        <div class="match-col-label">Slot</div>
+        <div class="mi ml" onclick="selL(this,'m4','author')" id="m4-L-author">author</div>
+        <div class="mi ml" onclick="selL(this,'m4','evoke')" id="m4-L-evoke">evoke</div>
+        <div class="mi ml" onclick="selL(this,'m4','logic')" id="m4-L-logic">logic</div>
+        <div class="mi ml" onclick="selL(this,'m4','urgency')" id="m4-L-urgency">urgency</div>
+        <div class="mi ml" onclick="selL(this,'m4','citations')" id="m4-L-citations">citations</div>
+      </div>
+      <div>
+        <div class="match-col-label">What it answers</div>
+        <div class="mi mr" onclick="selR(this,'m4','logic')" id="m4-R-logic">IF–THEN: is this condition met?</div>
+        <div class="mi mr" onclick="selR(this,'m4','urgency')" id="m4-R-urgency">How critical? (1–99 priority scale)</div>
+        <div class="mi mr" onclick="selR(this,'m4','evoke')" id="m4-R-evoke">When/what triggers this rule?</div>
+        <div class="mi mr" onclick="selR(this,'m4','author')" id="m4-R-author">Who is clinically responsible for this rule?</div>
+        <div class="mi mr" onclick="selR(this,'m4','citations')" id="m4-R-citations">What guidelines support the thresholds?</div>
+      </div>
+    </div>
+    <div class="fb" id="fb-m4"><span class="fb-icon"></span><p></p></div>
+    <div style="margin-top:14px">
+      <button class="btn-check" onclick="checkMatch('m4',{author:'author',evoke:'evoke',logic:'logic',urgency:'urgency',citations:'citations'})">✓ Check Matches</button>
+      <button class="btn-reset" onclick="resetMatch('m4')">↺ Reset</button>
+    </div>
+  </div>
+
+  <!-- ── Q5 DRAG ── -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--orange),var(--yellow))">5</div>
+      <div>
+        <h3>Drag the Correct Word into Each Blank</h3>
+        <span class="ex-type">🖱️ Drag &amp; Drop — drag from the word bank below to each blank</span>
+      </div>
+    </div>
+    <div class="ex-context">Complete the four statements about Arden Syntax by dragging the correct word. Each word is used exactly once. Re-read the D·E·L·A·U cards on Page 4 if you're unsure.</div>
+    <div class="word-bank">
+      <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);width:100%;margin-bottom:4px">Word Bank — drag these words:</div>
+      <div class="chip" draggable="true" id="wc-maintenance" ondragstart="dStart(event,'maintenance')">maintenance</div>
+      <div class="chip" draggable="true" id="wc-evoke" ondragstart="dStart(event,'evoke')">evoke</div>
+      <div class="chip" draggable="true" id="wc-conclude" ondragstart="dStart(event,'conclude')">conclude</div>
+      <div class="chip" draggable="true" id="wc-urgency" ondragstart="dStart(event,'urgency')">urgency</div>
+    </div>
+    <div class="drag-area">
+      <div class="drag-sent">1. The <span class="blank" id="db1" ondragover="event.preventDefault()" ondrop="dDrop(event,'db1','maintenance')"></span> category holds the MLM's title, author, version, and institution — no clinical logic.</div>
+      <div class="drag-sent">2. The <span class="blank" id="db2" ondragover="event.preventDefault()" ondrop="dDrop(event,'db2','evoke')"></span> slot specifies the event that causes the MLM to run — e.g., when a medication order is entered.</div>
+      <div class="drag-sent">3. The keyword <span class="blank" id="db3" ondragover="event.preventDefault()" ondrop="dDrop(event,'db3','conclude')"></span> true in the LOGIC slot signals that the ACTION should fire.</div>
+      <div class="drag-sent">4. An <span class="blank" id="db4" ondragover="event.preventDefault()" ondrop="dDrop(event,'db4','urgency')"></span> score of 90+ creates a hard-stop — the pharmacist cannot proceed without clinical review.</div>
+    </div>
+    <div>
+      <button class="btn-check" onclick="checkDrag()">✓ Check Answers</button>
+      <button class="btn-reset" onclick="resetDrag()">↺ Reset</button>
+    </div>
+    <div class="fb" id="fb-drag"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- ── Q6 DROPDOWN FILL ── -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--green),#00c896)">6</div>
+      <div>
+        <h3>Complete the Warfarin MLM — Choose from the List</h3>
+        <span class="ex-type">📝 Dropdown Selection</span>
+      </div>
+    </div>
+    <div class="ex-context">
+      A pharmacist is writing an MLM for a <strong>warfarin bleeding risk alert</strong>. The rule should fire when warfarin is prescribed AND the patient's INR is above 4.0. Select the correct option for each blank in the code below.
+    </div>
+    <div class="fill-block">
+      <span class="fkw">knowledge:</span><br>
+      &nbsp;&nbsp;<span class="fkw">type:</span> data-driven;<br><br>
+      &nbsp;&nbsp;<span class="fkw">data:</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;inr_value :=&nbsp;
+      <select class="fsel" id="fl1" onchange="chkFill('fl1','read last')">
+        <option value="">-- choose --</option>
+        <option>write</option><option>read last</option>
+        <option>conclude</option><option>evoke</option>
+      </select> {inr_lab_result};<br><br>
+      &nbsp;&nbsp;<span class="fkw">evoke:</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;event {
+      <select class="fsel" id="fl2" onchange="chkFill('fl2','medication_order_entered')">
+        <option value="">-- choose --</option>
+        <option>patient_discharged</option>
+        <option>medication_order_entered</option>
+        <option>physician_login</option>
+        <option>lab_result_reported</option>
+      </select>};<br><br>
+      &nbsp;&nbsp;<span class="fkw">logic:</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fkw">conclude</span> true<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fkw">if</span> warfarin_order is not null<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fkw">and</span> inr_value&nbsp;
+      <select class="fsel" id="fl3" onchange="chkFill('fl3','>')">
+        <option value="">-- choose --</option>
+        <option>&lt;</option><option>&gt;</option>
+        <option>=</option><option>&ne;</option>
+      </select>&nbsp;
+      <select class="fsel" id="fl4" onchange="chkFill('fl4','4.0')">
+        <option value="">-- choose --</option>
+        <option>1.5</option><option>2.5</option>
+        <option>4.0</option><option>7.0</option>
+      </select>;<br><br>
+      &nbsp;&nbsp;<span class="fkw">urgency:</span>&nbsp;
+      <select class="fsel" id="fl5" onchange="chkFill('fl5','88')">
+        <option value="">-- choose --</option>
+        <option>10</option><option>50</option>
+        <option>88</option><option>100</option>
+      </select>;
+    </div>
+    <button class="btn-check" onclick="checkAllFills()">✓ Check All Selections</button>
+    <div class="fb" id="fb-fill"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- ── Q7 MATCHING categories ── -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,#007a60,var(--teal))">7</div>
+      <div>
+        <h3>Classify Each Slot into its MLM Category</h3>
+        <span class="ex-type">🔗 Matching — slot → category</span>
+      </div>
+    </div>
+    <div class="ex-context">Remember: <strong>📋 Maintenance</strong> = administrative metadata | <strong>📚 Library</strong> = documentation &amp; evidence | <strong>⚙️ Knowledge</strong> = the executable logic. Match each slot to its category.</div>
+    <div class="match-grid">
+      <div>
+        <div class="match-col-label">Slot Name</div>
+        <div class="mi ml" onclick="selL(this,'m7','filename')" id="m7-L-filename">filename</div>
+        <div class="mi ml" onclick="selL(this,'m7','purpose')" id="m7-L-purpose">purpose</div>
+        <div class="mi ml" onclick="selL(this,'m7','action')" id="m7-L-action">action</div>
+        <div class="mi ml" onclick="selL(this,'m7','institution')" id="m7-L-institution">institution</div>
+        <div class="mi ml" onclick="selL(this,'m7','citations')" id="m7-L-citations">citations</div>
+        <div class="mi ml" onclick="selL(this,'m7','data')" id="m7-L-data">data</div>
+      </div>
+      <div>
+        <div class="match-col-label">Category</div>
+        <div class="mi mr" onclick="selR(this,'m7','filename')" id="m7-R-filename">📋 Maintenance</div>
+        <div class="mi mr" onclick="selR(this,'m7','purpose')" id="m7-R-purpose">📚 Library</div>
+        <div class="mi mr" onclick="selR(this,'m7','action')" id="m7-R-action">⚙️ Knowledge</div>
+        <div class="mi mr" onclick="selR(this,'m7','institution')" id="m7-R-institution">📋 Maintenance</div>
+        <div class="mi mr" onclick="selR(this,'m7','citations')" id="m7-R-citations">📚 Library</div>
+        <div class="mi mr" onclick="selR(this,'m7','data')" id="m7-R-data">⚙️ Knowledge</div>
+      </div>
+    </div>
+    <div class="fb" id="fb-m7"><span class="fb-icon"></span><p></p></div>
+    <div style="margin-top:14px">
+      <button class="btn-check" onclick="checkMatch('m7',{filename:'filename',purpose:'purpose',action:'action',institution:'institution',citations:'citations',data:'data'})">✓ Check Matches</button>
+      <button class="btn-reset" onclick="resetMatch('m7')">↺ Reset</button>
+    </div>
+  </div>
+
+  <!-- ── Q8 CRITICAL THINKING MCQ ── -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--coral),var(--lav))">8</div>
+      <div>
+        <h3>Critical Thinking — Alert Fatigue Scenario</h3>
+        <span class="ex-type">🔘 Clinical Reasoning MCQ</span>
+      </div>
+    </div>
+    <div class="ex-context">
+      A hospital pharmacy team reviews their CDSS data and finds that pharmacists are <strong>overriding 91% of all MLM-generated alerts</strong> without reading them carefully. This dangerous pattern is called <em>alert fatigue</em>.<br><br>
+      Which is the MOST likely root cause at the Arden Syntax level — and what is the correct solution?
+    </div>
+    <div class="mcq-opts" id="q8">
+      <button class="opt" onclick="doMCQ('q8',this,false,'A')"><span class="opt-ltr">A</span>The EVOKE slot is firing too rarely — the rule should trigger more often to catch more cases</button>
+      <button class="opt" onclick="doMCQ('q8',this,false,'B')"><span class="opt-ltr">B</span>The MAINTENANCE category version numbers are outdated and confusing the system</button>
+      <button class="opt" onclick="doMCQ('q8',this,true,'C')"><span class="opt-ltr">C</span>The LOGIC thresholds are too broad, generating too many low-relevance alerts — the fix is to tighten the conditions and calibrate URGENCY scores to reflect true clinical priority</button>
+      <button class="opt" onclick="doMCQ('q8',this,false,'D')"><span class="opt-ltr">D</span>The ACTION slot alert messages are too long — pharmacists would read them if they were shorter</button>
+    </div>
+    <div class="fb" id="fb-q8"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- SCORE BOARD -->
+  <div class="scoreboard" id="scoreBoard">
+    <h2>🎉 Module Complete!</h2>
+    <p>Here's your Week 6 performance</p>
+    <div class="score-big" id="scoreBig">0/8</div>
+    <div class="score-stars" id="scoreStars">⭐⭐⭐</div>
+    <p class="score-msg" id="scoreMsg"></p>
+    <button class="score-restart" onclick="location.reload()">↺ Start Again</button>
+  </div>
+
+  <!-- DOWNLOAD -->
+  <div class="dl-bar">
+    <p>📥 Download complete study notes for offline revision</p>
+    <button class="dl-btn" onclick="downloadDocx()">📄 Download Study Notes (.docx)</button>
+  </div>
+
+  <div class="page-nav">
+    <button class="nav-btn nav-prev" onclick="goTo(4)">← Back to Reading MLMs</button>
+    <span class="page-counter">Page 6 of 6</span>
+    <button class="nav-btn nav-next" disabled style="opacity:.4;cursor:not-allowed">✅ Complete</button>
+  </div>
+</div>
+</div>
+
+<footer>
+  <strong>Dr. Samar Melhem</strong> · Assistant Professor of Digital Health &amp; Health Informatics<br>
+  School of Pharmacy · University of Jordan ·
+  <a href="mailto:sa.melhem@ju.edu.jo">sa.melhem@ju.edu.jo</a> · Office 225<br>
+  <span style="font-size:12px;opacity:.55;margin-top:6px;display:block">Informatics in Pharmacy Practice · 5th Year B.Pharm · Week 6 · © 2025</span>
+</footer>
+
+<script>
+/* ======================================
+   PAGE NAVIGATION
+====================================== */
+let currentPage = 0;
+const TOTAL_PAGES = 6;
+
+function goTo(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.step-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+  document.getElementById('sb'+n).classList.add('active');
+  // mark done
+  for(let i=0;i<n;i++) document.getElementById('sb'+i).classList.add('done');
+  currentPage=n;
+  document.getElementById('miniProg').style.width=(n/(TOTAL_PAGES-1)*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ======================================
+   ANATOMY TOGGLES
+====================================== */
+function toggleAnat(id){
+  const el=document.getElementById(id);
+  const chev=document.getElementById('chev-'+id);
+  const isOpen=el.classList.contains('open');
+  el.classList.toggle('open',!isOpen);
+  if(chev) chev.textContent=isOpen?'▼':'▲';
+}
+
+/* ======================================
+   STICKY NOTES ON CODE
+====================================== */
+let notesRevealed=0;
+function revealNote(id){
+  const el=document.getElementById(id);
+  const hint=document.getElementById('notes-hint');
+  if(el){
+    // hide hint on first reveal
+    if(hint) hint.style.display='none';
+    // highlight active note
+    document.querySelectorAll('.note-item').forEach(n=>n.classList.remove('highlight'));
+    el.classList.add('visible');
+    el.classList.add('highlight');
+    el.scrollIntoView({behavior:'smooth',block:'nearest'});
+    notesRevealed++;
+    if(notesRevealed>=3){
+      const rb=document.getElementById('revealAll');
+      if(rb) rb.classList.add('shown');
+    }
+  }
+}
+function revealAllNotes(){
+  document.getElementById('notes-hint').style.display='none';
+  document.querySelectorAll('.note-item').forEach(n=>n.classList.add('visible'));
+}
+
+/* ======================================
+   SCORE TRACKING
+====================================== */
+const answered={};
+let totalScore=0;
+const TOTAL=8;
+const EX_IDS=['q1','q2','q3','m4','drag5','fill6','m7','q8'];
+
+function markDone(id,correct){
+  if(answered[id]) return;
+  answered[id]=true;
+  if(correct) totalScore++;
+  if(Object.keys(answered).length===TOTAL) showScore();
+}
+function showScore(){
+  const sb=document.getElementById('scoreBoard');
+  sb.style.display='block';
+  document.getElementById('scoreBig').textContent=totalScore+'/'+TOTAL;
+  const stars=totalScore>=7?'⭐⭐⭐':totalScore>=5?'⭐⭐':'⭐';
+  document.getElementById('scoreStars').textContent=stars;
+  document.getElementById('scoreMsg').textContent=
+    totalScore>=7?'Excellent! You have a solid understanding of Arden Syntax and MLM structure — well done!':
+    totalScore>=5?'Good effort! Review the Knowledge category slots and the annotated MLM, then try again.':
+    'Keep reviewing! Focus on the D·E·L·A·U framework (Pages 4–5) before attempting again.';
+  sb.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ======================================
+   MCQ FEEDBACK MESSAGES
+====================================== */
+const MCQ_FB={
+  q1:{
+    ok:'✅ <strong>Correct!</strong> An MLM (Medical Logic Module) is the fundamental unit of Arden Syntax — a self-contained rule that knows when to run, what data to check, and what to do. Think of it as a clinical protocol that the computer can execute automatically.',
+    bad:'❌ <strong>Not quite.</strong> An MLM is a <em>Medical Logic Module</em> — a self-contained, computer-executable rule that encodes one clinical decision. It is not a database, network protocol, or paper checklist.'
+  },
+  q2:{
+    ok:'✅ <strong>Correct!</strong> The EVOKE slot is the trigger — it tells the computer <em>when</em> to wake up and run the rule. Without it, the MLM would never know when to check patient data. Common triggers include medication_order_entered or lab_result_received.',
+    bad:'❌ <strong>Not quite.</strong> The EVOKE slot defines the trigger. Remember D·E·L·A·U: <strong>E</strong>voke = When does the rule run? The DATA slot retrieves information. The LOGIC slot evaluates conditions. The ACTION slot outputs the alert.'
+  },
+  q3:{
+    ok:'✅ <strong>Correct!</strong> The ACTION slot contains the alert text that is displayed when the logic evaluates to true. In Arden Syntax this uses the <code>write</code> keyword. Good ACTION messages include actual patient values (like eGFR = 24) to make the alert clinically actionable.',
+    bad:'❌ <strong>Not quite.</strong> The alert message text lives in the ACTION slot. The LOGIC slot contains IF–THEN conditions. The DATA slot retrieves patient values. The PURPOSE slot (Library category) explains why the rule exists — it is not displayed as an alert.'
+  },
+  q8:{
+    ok:'✅ <strong>Excellent clinical reasoning!</strong> Alert fatigue is caused by poorly calibrated LOGIC thresholds — too many alerts fire for conditions that do not need urgent action. The fix: tighten the IF conditions (more specific thresholds) and calibrate URGENCY scores so trivial alerts do not compete with critical ones. Quality over quantity.',
+    bad:'❌ <strong>Not quite.</strong> Alert fatigue is caused by too many low-relevance alerts — a problem in the LOGIC slot thresholds and URGENCY calibration. More frequent triggering (EVOKE) would make it worse. Outdated version numbers (Maintenance) do not affect alert frequency. Message length is a minor factor compared to alert relevance.'
+  }
+};
+
+function doMCQ(qId,btn,isOk,letter){
+  const container=document.getElementById(qId);
+  if(container.querySelector('.correct,.wrong')) return;
+  container.querySelectorAll('.opt').forEach(b=>b.classList.add('disabled'));
+  const fb=document.getElementById('fb-'+qId);
+  if(isOk){
+    btn.classList.add('correct');
+    showFB(fb,'ok',MCQ_FB[qId].ok);
+  } else {
+    btn.classList.add('wrong');
+    container.querySelectorAll('.opt').forEach(b=>{
+      if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes(',true,')) b.classList.add('correct');
+    });
+    showFB(fb,'bad',MCQ_FB[qId].bad);
+  }
+  markDone(qId,isOk);
+}
+
+function showFB(el,type,html){
+  el.className='fb show '+type;
+  el.querySelector('.fb-icon').textContent=type==='ok'?'✅':type==='bad'?'❌':'ℹ️';
+  el.querySelector('p').innerHTML=html;
+}
+
+/* ======================================
+   MATCHING
+====================================== */
+const MS={};
+function selL(el,gid,key){
+  if(el.style.opacity==='0.45') return;
+  if(!MS[gid]) MS[gid]={sel:null,done:{}};
+  document.querySelectorAll('[id^="'+gid+'-L-"]').forEach(e=>e.classList.remove('sel'));
+  MS[gid].sel=key; el.classList.add('sel');
+}
+function selR(el,gid,rk){
+  if(!MS[gid]||!MS[gid].sel) return;
+  const lk=MS[gid].sel;
+  MS[gid].done[lk]=rk;
+  document.querySelectorAll('[id^="'+gid+'-L-"]').forEach(e=>e.classList.remove('sel'));
+  MS[gid].sel=null;
+  // visual update
+  document.querySelectorAll('[id^="'+gid+'-R-"]').forEach(e=>e.classList.remove('matched'));
+  Object.entries(MS[gid].done).forEach(([l,r])=>{
+    const re=document.getElementById(gid+'-R-'+r);
+    const le=document.getElementById(gid+'-L-'+l);
+    if(re) re.classList.add('matched');
+    if(le){le.style.opacity='0.45';le.classList.remove('sel');}
+  });
+}
+function checkMatch(gid,ans){
+  const state=MS[gid];
+  if(!state||Object.keys(state.done).length===0){
+    showFB(document.getElementById('fb-'+gid),'hint','ℹ️ Please make all your matches first.');
+    return;
+  }
+  let ok=0,total=Object.keys(ans).length;
+  Object.entries(ans).forEach(([lk,rk])=>{
+    const got=state.done[lk];
+    const re=document.getElementById(gid+'-R-'+rk);
+    if(got===rk){ok++;if(re){re.style.background='var(--green)';re.style.color='#fff';}}
+    else if(re){re.style.background='var(--coral)';re.style.color='#fff';}
+  });
+  const all=ok===total;
+  showFB(document.getElementById('fb-'+gid),all?'ok':'bad',
+    all?'✅ <strong>Perfect!</strong> All '+total+' matches are correct. Great understanding of MLM slot roles.':
+        '❌ <strong>'+ok+'/'+total+' correct.</strong> The incorrect matches are highlighted in red. Go back to the anatomy diagram (Page 3) or the slot cards (Page 4) and try again.');
+  markDone(gid,all);
+}
+function resetMatch(gid){
+  MS[gid]={sel:null,done:{}};
+  document.querySelectorAll('[id^="'+gid+'-L-"],[id^="'+gid+'-R-"]').forEach(el=>{
+    el.classList.remove('sel','matched','bad-m');
+    el.style.opacity=''; el.style.background=''; el.style.color='';
+  });
+  const fb=document.getElementById('fb-'+gid);
+  fb.className='fb'; delete answered[gid];
+}
+
+/* ======================================
+   DRAG & DROP
+====================================== */
+const DRAG_ANS={db1:'maintenance',db2:'evoke',db3:'conclude',db4:'urgency'};
+let dragging=null;
+function dStart(e,w){dragging=w;}
+function dDrop(e,bid,correct){
+  e.preventDefault();
+  if(!dragging) return;
+  const blank=document.getElementById(bid);
+  if(blank.classList.contains('ok-blank')) return;
+  const old=blank.getAttribute('data-w');
+  if(old){const c=document.getElementById('wc-'+old);if(c)c.classList.remove('used');}
+  blank.textContent=dragging;
+  blank.setAttribute('data-w',dragging);
+  blank.classList.remove('ok-blank','bad-blank');
+  const ch=document.getElementById('wc-'+dragging);
+  if(ch) ch.classList.add('used');
+  dragging=null;
+}
+function checkDrag(){
+  const blanks=['db1','db2','db3','db4'];
+  const filled=blanks.every(id=>document.getElementById(id).getAttribute('data-w'));
+  if(!filled){showFB(document.getElementById('fb-drag'),'hint','ℹ️ Fill all four blanks first.');return;}
+  let ok=0;
+  blanks.forEach(id=>{
+    const b=document.getElementById(id);
+    const w=b.getAttribute('data-w');
+    if(w===DRAG_ANS[id]){b.classList.add('ok-blank');b.classList.remove('bad-blank');ok++;}
+    else{b.classList.add('bad-blank');b.classList.remove('ok-blank');}
+  });
+  const all=ok===4;
+  showFB(document.getElementById('fb-drag'),all?'ok':'bad',
+    all?'✅ <strong>All correct!</strong> Great recall of the D·E·L·A·U slot names and their roles.':
+        '❌ <strong>'+ok+'/4 correct.</strong> Blanks with wrong answers are highlighted red. Hint: re-read the D·E·L·A·U framework on Page 4.');
+  markDone('drag5',all);
+}
+function resetDrag(){
+  ['db1','db2','db3','db4'].forEach(id=>{
+    const b=document.getElementById(id);
+    b.textContent=''; b.removeAttribute('data-w');
+    b.classList.remove('ok-blank','bad-blank');
+  });
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('used'));
+  document.getElementById('fb-drag').className='fb';
+  delete answered['drag5'];
+}
+
+/* ======================================
+   DROPDOWN FILLS
+====================================== */
+function chkFill(id,correct){
+  const el=document.getElementById(id);
+  if(el.value===correct){el.classList.add('ok');el.classList.remove('bad');}
+  else{el.classList.add('bad');el.classList.remove('ok');}
+}
+function checkAllFills(){
+  const checks=[['fl1','read last'],['fl2','medication_order_entered'],['fl3','>'],['fl4','4.0'],['fl5','88']];
+  let ok=0;
+  checks.forEach(([id,ans])=>{
+    const el=document.getElementById(id);
+    if(el.value===ans){el.classList.add('ok');el.classList.remove('bad');ok++;}
+    else{el.classList.add('bad');el.classList.remove('ok');}
+  });
+  const all=ok===5;
+  showFB(document.getElementById('fb-fill'),all?'ok':'bad',
+    all?'✅ <strong>All 5 correct!</strong> This warfarin INR &gt; 4.0 alert with urgency 88 is a well-calibrated, high-priority soft-stop rule.':
+        '❌ <strong>'+ok+'/5 correct.</strong> Wrong items are highlighted red. Hints:<br>• <code>read last</code> fetches a patient value<br>• The trigger for a medication alert is <code>medication_order_entered</code><br>• INR &gt; 4.0 = supratherapeutic threshold for bleeding risk<br>• Urgency 88 = high-priority soft-stop');
+  markDone('fill6',all);
+}
+
+/* ======================================
+   DOCX DOWNLOAD
+====================================== */
+async function downloadDocx(){
+  const btn=document.querySelector('.dl-btn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  try{
+    const {Document,Packer,Paragraph,TextRun,HeadingLevel,AlignmentType}=docx;
+    const h1=t=>new Paragraph({heading:HeadingLevel.HEADING_1,children:[new TextRun({text:t,bold:true,color:'0D2D6B',size:32})]});
+    const h2=t=>new Paragraph({heading:HeadingLevel.HEADING_2,children:[new TextRun({text:t,bold:true,color:'0A7E8C',size:26})]});
+    const h3=t=>new Paragraph({heading:HeadingLevel.HEADING_3,children:[new TextRun({text:t,bold:true,color:'1a4a8a',size:24})]});
+    const p=t=>new Paragraph({children:[new TextRun({text:t,size:22})]});
+    const bp=t=>new Paragraph({bullet:{level:0},children:[new TextRun({text:t,size:22})]});
+    const tip=t=>new Paragraph({children:[new TextRun({text:'TIP: '+t,italics:true,color:'805b00',size:21})]});
+    const blank=()=>new Paragraph('');
+    const code=t=>new Paragraph({children:[new TextRun({text:t,font:'Courier New',size:18,color:'1a4a8a'})]});
+
+    const doc=new Document({sections:[{children:[
+      new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun({text:'Week 6 — Arden Syntax & Medical Logic Modules',bold:true,size:42,color:'0D2D6B'})]}),
+      new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun({text:'Informatics in Pharmacy Practice | Dr. Samar Melhem',size:24,color:'0A7E8C'})]}),
+      new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun({text:'School of Pharmacy | University of Jordan | 5th Year B.Pharm',size:20,color:'888888'})]}),
+      blank(),blank(),
+
+      h1('What is Arden Syntax?'),
+      p('Arden Syntax is a formal, standardised language adopted as an HL7 international standard in 1999, used to write clinical decision rules that computers execute automatically inside hospital information systems.'),
+      blank(),
+      p('Each individual rule written in Arden Syntax is called a Medical Logic Module (MLM) — a self-contained unit that knows when to run, what data to check, what conditions to evaluate, and what action to take.'),
+      blank(),
+      tip('Think of an MLM like a clinical protocol a computer can run automatically. Just as a protocol says "If CrCl < 30 AND vancomycin is prescribed → alert and adjust dose," an MLM encodes that logic digitally.'),
+      blank(),
+
+      h2('Pharmacy Applications of Arden Syntax'),
+      bp('Renal dose adjustment alerts (vancomycin, gentamicin, metformin)'),
+      bp('Drug-drug interaction alerts (warfarin + aspirin, SSRI + MAOI)'),
+      bp('INR and therapeutic drug monitoring (vancomycin troughs)'),
+      bp('Allergy cross-checking (penicillin allergy → cephalosporin alert)'),
+      bp('High-alert medication dose checking (insulin, opioids, anticoagulants)'),
+      blank(),
+
+      h1('Anatomy of an MLM — 3 Categories'),
+      blank(),
+
+      h2('Category 1: MAINTENANCE'),
+      p('Administrative metadata — who wrote this rule, when, for which hospital, which version. Does NOT affect how the rule behaves.'),
+      bp('title — Human-readable name (shown in alert logs)'),
+      bp('filename — Unique machine identifier'),
+      bp('version — Tracks changes; essential for clinical governance'),
+      bp('institution — The hospital that owns this version'),
+      bp('author — The clinical pharmacist responsible'),
+      bp('date — Date of creation or last guideline review'),
+      blank(),
+
+      h2('Category 2: LIBRARY'),
+      p('Documentation written for humans — explains WHY the rule exists. Critical for pharmacists to defend alerts to prescribers.'),
+      bp('purpose — Plain-language clinical goal of the rule'),
+      bp('explanation — Pharmacological rationale (e.g., why CrCl < 50 is the threshold)'),
+      bp('citations — Evidence references: ASHP guidelines, BNF, journal articles'),
+      blank(),
+      tip('A good Library category prevents "black box" alerts. If a prescriber challenges an alert, the pharmacist reads this section to explain the evidence-based rationale.'),
+      blank(),
+
+      h2('Category 3: KNOWLEDGE (The Executable Core)'),
+      p('The part the computer actually reads and runs. Contains the 5 key slots — remember D.E.L.A.U:'),
+      blank(),
+
+      h3('DATA — What patient information does the rule need?'),
+      p('Retrieves variables from patient records. "read last" fetches the most recent value.'),
+      code('  crcl := read last {creatinine_clearance};'),
+      code('  vanco_order := read last {new_medication_order where drug = "vancomycin"};'),
+      blank(),
+
+      h3('EVOKE — When does the rule run?'),
+      p('The trigger that wakes the MLM up. Common pharmacy triggers:'),
+      bp('event {medication_order_entered} — fires on any new prescription'),
+      bp('event {lab_result_received} — fires when a new lab value arrives'),
+      bp('every 24 hours — scheduled daily check (e.g., morning INR review)'),
+      blank(),
+
+      h3('LOGIC — Is the condition met? (TRUE or FALSE)'),
+      p('"conclude true" means: if all conditions evaluate to TRUE, fire the action. If any condition is FALSE, nothing happens.'),
+      code('  conclude true'),
+      code('    if vanco_order is not null'),
+      code('    and crcl < 50;'),
+      blank(),
+
+      h3('ACTION — What does the system do?'),
+      p('The alert message, order suggestion, or automatic notification displayed when logic = true.'),
+      code('  write "RENAL ALERT: CrCl = " || crcl || " mL/min.'),
+      code('         Dose adjustment required. Contact prescriber.";'),
+      blank(),
+
+      h3('URGENCY — How critical is this alert? (1-99)'),
+      bp('1-49: Informational — soft reminder, easily dismissed'),
+      bp('50-74: Advisory — requires one-click acknowledgement'),
+      bp('75-89: Soft-Stop — can override with documented justification'),
+      bp('90-99: Hard-Stop — must consult senior before proceeding'),
+      blank(),
+      tip('Memory trick: D.E.L.A.U = Data, Evoke, Logic, Action, Urgency'),
+      blank(),
+
+      h1('Complete MLM Example — Vancomycin Renal Alert'),
+      p('This MLM fires when vancomycin is prescribed for a patient with CrCl < 50 mL/min:'),
+      blank(),
+      code('maintenance:'),
+      code('  title: Vancomycin Renal Dose Alert;'),
+      code('  version: 2.1;'),
+      code('  author: Dr. Samar Melhem;'),
+      code('  institution: University of Jordan Hospital;'),
+      code('  date: 2025-09-01;'),
+      blank(),
+      code('library:'),
+      code('  purpose: Prevent vancomycin toxicity in renal impairment (CrCl < 50);'),
+      code('  explanation: Vancomycin is renally eliminated. Standard dosing accumulates'),
+      code('               in patients with CrCl < 50 causing nephrotoxicity;'),
+      code('  citations: ASHP Vancomycin Guidelines 2020;'),
+      blank(),
+      code('knowledge:'),
+      code('  type: data-driven;'),
+      code('  data:'),
+      code('    crcl := read last {creatinine_clearance};'),
+      code('    vanco_order := read last {new_medication_order where drug = "vancomycin"};'),
+      code('  evoke:'),
+      code('    event {medication_order_entered};'),
+      code('  logic:'),
+      code('    conclude true'),
+      code('      if vanco_order is not null'),
+      code('      and crcl < 50;'),
+      code('  action:'),
+      code('    write "RENAL ALERT: CrCl = " || crcl ||'),
+      code('          " mL/min. Dose adjustment required. Contact prescriber.";'),
+      code('  urgency: 85;'),
+      code('end:'),
+      blank(),
+      tip('Plain English translation: "This rule fires every time a medication order is entered. It checks: was vancomycin ordered AND is CrCl below 50? If both are true, it displays a prominent soft-stop alert with the patient\'s actual CrCl value."'),
+      blank(),
+
+      h1('Exercise Answer Key'),
+      bp('Q1: B — MLM = self-contained, computer-executable clinical rule'),
+      bp('Q2: C — EVOKE slot defines the trigger/when the rule runs'),
+      bp('Q3: C — ACTION slot contains the alert message text'),
+      bp('Q4: author→accountability, evoke→trigger, logic→IF-THEN, urgency→priority, citations→evidence'),
+      bp('Q5: maintenance, evoke, conclude, urgency'),
+      bp('Q6: read last / medication_order_entered / > / 4.0 / 88'),
+      bp('Q7: filename→Maintenance, purpose→Library, action→Knowledge, institution→Maintenance, citations→Library, data→Knowledge'),
+      bp('Q8: C — Tighten LOGIC thresholds and calibrate URGENCY to reduce alert fatigue'),
+      blank(),blank(),
+      new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun({text:'Dr. Samar Melhem | sa.melhem@ju.edu.jo | Office 225 | School of Pharmacy, University of Jordan',size:18,color:'888888',italics:true})]})
+    ]}]});
+
+    const buf=await Packer.toBuffer(doc);
+    const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download='Week6_ArdenSyntax_MLM_DrSamarMelhem.docx'; a.click();
+    URL.revokeObjectURL(url);
+    btn.textContent='✅ Downloaded!';
+    setTimeout(()=>{btn.textContent='📄 Download Study Notes (.docx)';btn.disabled=false;},3000);
+  }catch(e){
+    console.error(e);
+    btn.textContent='❌ Error — try again'; btn.disabled=false;
+  }
+}
+</script>
+</body>
+</html>
