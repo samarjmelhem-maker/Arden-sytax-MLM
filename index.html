@@ -1451,5 +1451,473 @@ footer a{color:var(--yellow);text-decoration:none}
 </div>
 
 <!-- ========================================
-     PAGE 5 — EXERCISES (13 total: original 8 + 5 new warfarin-based exam questions)
+     PAGE 5 — EXERCISES
 ========================================═= -->
+<div class="page" id="page5">
+<div class="container">
+
+  <div class="sec-head">
+    <div class="sec-icon ic-l">✏️</div>
+    <div class="sec-head-text">
+      <h2>Practice Exercises</h2>
+      <p>13 activities — instant feedback with full explanations after every answer</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span style="font-size:20px">💡</span>
+    <p>All answers can be found in the content pages. If you're unsure, go back and re-read the relevant section — especially the <strong>D·E·L·A·U</strong> slot cards and the warfarin case study. Your score appears once all 13 are complete.</p>
+  </div>
+
+  <!-- ── Q1 MCQ ── -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--navy),var(--teal))">1</div>
+      <div>
+        <h3>What is a Medical Logic Module (MLM)?</h3>
+        <span class="ex-type">🔘 Multiple Choice</span>
+      </div>
+    </div>
+    <div class="ex-context">A hospital pharmacist says: "We have an MLM that checks every new order for drug interactions." In simple terms, what is the MLM they are referring to?</div>
+    <div class="mcq-opts" id="q1">
+      <button class="opt" onclick="doMCQ('q1',this,false,'A')"><span class="opt-ltr">A</span>A database table that stores patient diagnoses and medication history</button>
+      <button class="opt" onclick="doMCQ('q1',this,true,'B')"><span class="opt-ltr">B</span>A self-contained, computer-readable rule that encodes one piece of clinical knowledge and can fire automatically</button>
+      <button class="opt" onclick="doMCQ('q1',this,false,'C')"><span class="opt-ltr">C</span>A hospital network protocol for transmitting lab results between departments</button>
+      <button class="opt" onclick="doMCQ('q1',this,false,'D')"><span class="opt-ltr">D</span>A pharmacist's manual checklist printed at the beginning of each shift</button>
+    </div>
+    <div class="fb" id="fb-q1"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- ── Q2 MCQ ── -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,#007a60,var(--green))">2</div>
+      <div>
+        <h3>Which slot defines WHEN the MLM runs?</h3>
+        <span class="ex-type">🔘 Multiple Choice</span>
+      </div>
+    </div>
+    <div class="ex-context">Recall the D·E·L·A·U framework. Each slot answers a specific question. One of them answers "When does this rule run?" — which slot is it?</div>
+    <div class="mcq-opts" id="q2">
+      <button class="opt" onclick="doMCQ('q2',this,false,'A')"><span class="opt-ltr">A</span>DATA — it fetches the information that triggers the rule</button>
+      <button class="opt" onclick="doMCQ('q2',this,false,'B')"><span class="opt-ltr">B</span>ACTION — the action defines what happens, so it also controls when</button>
+      <button class="opt" onclick="doMCQ('q2',this,true,'C')"><span class="opt-ltr">C</span>EVOKE — it specifies the event or schedule that triggers the MLM to execute</button>
+      <button class="opt" onclick="doMCQ('q2',this,false,'D')"><span class="opt-ltr">D</span>LOGIC — the IF condition is what starts the rule</button>
+    </div>
+    <div class="fb" id="fb-q2"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- ── Q3 WARFARIN EXAM MCQ (5 options) ── -->
+  <div class="ex-card" style="border-left:4px solid var(--lav)">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--lav),#c77dff)">3</div>
+      <div>
+        <h3>Warfarin Case: INR = 4.7 — Which Branch Fires?</h3>
+        <span class="ex-type">🔘 Exam-Grade MCQ (5 options)</span>
+      </div>
+    </div>
+    <div class="ex-context">
+      Referring to Dr. Samar Melhem's warfarin MLM on Page 4: A patient on warfarin 5mg daily has a new INR result of <strong>4.7</strong>. The MLM logic checks conditions in order. Which branch will execute?
+    </div>
+    <div class="mcq-opts" id="q3">
+      <button class="opt" onclick="doMCQ('q3',this,false,'A')"><span class="opt-ltr">A</span>CRITICAL branch (INR ≥ 5.0) — because 4.7 rounds up to 5.0</button>
+      <button class="opt" onclick="doMCQ('q3',this,true,'B')"><span class="opt-ltr">B</span>ELEVATED branch (4.0 ≤ INR &lt; 5.0) — hold next dose, recheck in 24 hours</button>
+      <button class="opt" onclick="doMCQ('q3',this,false,'C')"><span class="opt-ltr">C</span>THERAPEUTIC branch (2.0–3.0) — no action needed</button>
+      <button class="opt" onclick="doMCQ('q3',this,false,'D')"><span class="opt-ltr">D</span>SUBTHERAPEUTIC branch — dose increase recommended</button>
+      <button class="opt" onclick="doMCQ('q3',this,false,'E')"><span class="opt-ltr">E</span>No branch fires — 4.7 falls between ELEVATED and CRITICAL thresholds</button>
+    </div>
+    <div class="fb" id="fb-q3"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- ── Q4 URGENCY EXAM MCQ (5 options) ── -->
+  <div class="ex-card" style="border-left:4px solid var(--coral)">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--coral),var(--orange))">4</div>
+      <div>
+        <h3>Warfarin Case: What Urgency Score for INR = 5.8?</h3>
+        <span class="ex-type">🔘 Exam-Grade MCQ (5 options)</span>
+      </div>
+    </div>
+    <div class="ex-context">
+      Same warfarin MLM: A patient has INR = <strong>5.8</strong>. The CRITICAL branch fires (INR ≥ 5.0). According to the MLM's urgency logic, what urgency score will be assigned?
+    </div>
+    <div class="mcq-opts" id="q4">
+      <button class="opt" onclick="doMCQ('q4',this,false,'A')"><span class="opt-ltr">A</span>60 — Advisory level, can be dismissed</button>
+      <button class="opt" onclick="doMCQ('q4',this,false,'B')"><span class="opt-ltr">B</span>75 — Soft-stop requiring acknowledgment</button>
+      <button class="opt" onclick="doMCQ('q4',this,false,'C')"><span class="opt-ltr">C</span>82 — High soft-stop for elevated risk</button>
+      <button class="opt" onclick="doMCQ('q4',this,true,'D')"><span class="opt-ltr">D</span>95 — Hard-stop requiring immediate clinical intervention</button>
+      <button class="opt" onclick="doMCQ('q4',this,false,'E')"><span class="opt-ltr">E</span>99 — Absolute contraindication blocking all actions</button>
+    </div>
+    <div class="fb" id="fb-q4"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- ── Q5 DRAG WARFARIN TERMS ── -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--orange),var(--yellow))">5</div>
+      <div>
+        <h3>Drag the Correct Term into Each Blank</h3>
+        <span class="ex-type">🖱️ Drag &amp; Drop — Warfarin MLM Terms</span>
+      </div>
+    </div>
+    <div class="ex-context">Complete the statements about the warfarin MLM by dragging terms from the word bank. Each term is used exactly once.</div>
+    <div class="word-bank">
+      <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);width:100%;margin-bottom:4px">Word Bank — drag these terms:</div>
+      <div class="chip" draggable="true" id="wc-elseif" ondragstart="dStart(event,'elseif')">ELSEIF</div>
+      <div class="chip" draggable="true" id="wc-vitamin" ondragstart="dStart(event,'vitamin')">Vitamin K</div>
+      <div class="chip" draggable="true" id="wc-dual" ondragstart="dStart(event,'dual')">dual trigger</div>
+      <div class="chip" draggable="true" id="wc-false" ondragstart="dStart(event,'false')">conclude false</div>
+    </div>
+    <div class="drag-area">
+      <div class="drag-sent">1. The warfarin MLM uses a <span class="blank" id="db1" ondragover="event.preventDefault()" ondrop="dDrop(event,'db1','dual')"></span> — it fires when lab results arrive AND runs daily at 8am.</div>
+      <div class="drag-sent">2. The keyword <span class="blank" id="db2" ondragover="event.preventDefault()" ondrop="dDrop(event,'db2','elseif')"></span> creates a multi-branch decision tree that checks conditions in order.</div>
+      <div class="drag-sent">3. For CRITICAL (INR ≥ 5.0), the ACTION instructs: give <span class="blank" id="db3" ondragover="event.preventDefault()" ondrop="dDrop(event,'db3','vitamin')"></span> 2.5mg PO to reverse anticoagulation.</div>
+      <div class="drag-sent">4. The THERAPEUTIC branch (INR 2.0–3.0) uses <span class="blank" id="db4" ondragover="event.preventDefault()" ondrop="dDrop(event,'db4','false')"></span> so no alert fires.</div>
+    </div>
+    <div>
+      <button class="btn-check" onclick="checkDrag()">✓ Check Answers</button>
+      <button class="btn-reset" onclick="resetDrag()">↺ Reset</button>
+    </div>
+    <div class="fb" id="fb-drag"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- ── Q6 CLINICAL LOGIC MCQ (5 options) ── -->
+  <div class="ex-card" style="border-left:4px solid var(--yellow)">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--yellow),#ffaa00)">6</div>
+      <div>
+        <h3>IF-THEN-ELSE Logic: What Happens if INR = 2.5?</h3>
+        <span class="ex-type">🔘 Exam-Grade MCQ (5 options)</span>
+      </div>
+    </div>
+    <div class="ex-context">
+      Warfarin patient has INR = <strong>2.5</strong>. Walk through the MLM logic step by step. What will happen?
+    </div>
+    <div class="mcq-opts" id="q6">
+      <button class="opt" onclick="doMCQ('q6',this,false,'A')"><span class="opt-ltr">A</span>CRITICAL alert fires — INR above 2.0 triggers vitamin K protocol</button>
+      <button class="opt" onclick="doMCQ('q6',this,false,'B')"><span class="opt-ltr">B</span>ELEVATED alert fires — dose should be held for 24 hours</button>
+      <button class="opt" onclick="doMCQ('q6',this,true,'C')"><span class="opt-ltr">C</span>No alert fires — INR is therapeutic (2.0–3.0), patient continues current dose</button>
+      <button class="opt" onclick="doMCQ('q6',this,false,'D')"><span class="opt-ltr">D</span>SUBTHERAPEUTIC alert fires — dose increase recommended</button>
+      <button class="opt" onclick="doMCQ('q6',this,false,'E')"><span class="opt-ltr">E</span>System error — 2.5 is not handled by any branch</button>
+    </div>
+    <div class="fb" id="fb-q6"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- ── Q7 ACTION SLOT MCQ (5 options) ── -->
+  <div class="ex-card" style="border-left:4px solid var(--green)">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--green),#00c896)">7</div>
+      <div>
+        <h3>Warfarin MLM: What Does the ACTION Slot Do?</h3>
+        <span class="ex-type">🔘 Exam-Grade MCQ (5 options)</span>
+      </div>
+    </div>
+    <div class="ex-context">
+      Looking at the warfarin MLM ACTION slot, what does it actually output when the CRITICAL branch fires?
+    </div>
+    <div class="mcq-opts" id="q7">
+      <button class="opt" onclick="doMCQ('q7',this,false,'A')"><span class="opt-ltr">A</span>Only the alert level (e.g., "CRITICAL") — no specific instructions</button>
+      <button class="opt" onclick="doMCQ('q7',this,false,'B')"><span class="opt-ltr">B</span>A generic warning: "INR too high, contact prescriber"</button>
+      <button class="opt" onclick="doMCQ('q7',this,true,'C')"><span class="opt-ltr">C</span>A detailed message including: alert level, actual INR value, current dose, and specific action plan (hold warfarin, give vitamin K, recheck in 6hr)</button>
+      <button class="opt" onclick="doMCQ('q7',this,false,'D')"><span class="opt-ltr">D</span>Automatically adjusts the warfarin dose in the system without pharmacist review</button>
+      <button class="opt" onclick="doMCQ('q7',this,false,'E')"><span class="opt-ltr">E</span>Sends an email to the prescriber but does not alert the pharmacist</button>
+    </div>
+    <div class="fb" id="fb-q7"><span class="fb-icon"></span><p></p></div>
+  </div>
+
+  <!-- ── Q8 MATCHING ── -->
+  <div class="ex-card">
+    <div class="ex-header">
+      <div class="ex-num" style="background:linear-gradient(135deg,var(--lav),#c77dff)">8</div>
+      <div>
+        <h3>Match Each Slot to What It Does</h3>
+        <span class="ex-type">🔗 Matching</span>
+      </div>
+    </div>
+    <div class="ex-context">Match the slot name (left) to the question it answers (right). Think through each one using the D·E·L·A·U framework.</div>
+    <div class="match-grid">
+      <div>
+        <div class="match-col-label">Slot</div>
+        <div class="mi ml" onclick="selL(this,'m8','author')" id="m8-L-author">author</div>
+        <div class="mi ml" onclick="selL(this,'m8','evoke')" id="m8-L-evoke">evoke</div>
+        <div class="mi ml" onclick="selL(this,'m8','logic')" id="m8-L-logic">logic</div>
+        <div class="mi ml" onclick="selL(this,'m8','urgency')" id="m8-L-urgency">urgency</div>
+        <div class="mi ml" onclick="selL(this,'m8','citations')" id="m8-L-citations">citations</div>
+      </div>
+      <div>
+        <div class="match-col-label">What it answers</div>
+        <div class="mi mr" onclick="selR(this,'m8','logic')" id="m8-R-logic">IF–THEN: is this condition met?</div>
+        <div class="mi mr" onclick="selR(this,'m8','urgency')" id="m8-R-urgency">How critical? (1–99 priority scale)</div>
+        <div class="mi mr" onclick="selR(this,'m8','evoke')" id="m8-R-evoke">When/what triggers this rule?</div>
+        <div class="mi mr" onclick="selR(this,'m8','author')" id="m8-R-author">Who is clinically responsible?</div>
+        <div class="mi mr" onclick="selR(this,'m8','citations')" id="m8-R-citations">What guidelines support this?</div>
+      </div>
+    </div>
+    <div class="fb" id="fb-m8"><span class="fb-icon"></span><p></p></div>
+    <div style="margin-top:14px">
+      <button class="btn-check" onclick="checkMatch('m8',{author:'author',evoke:'evoke',logic:'logic',urgency:'urgency',citations:'citations'})">✓ Check Matches</button>
+      <button class="btn-reset" onclick="resetMatch('m8')">↺ Reset</button>
+    </div>
+  </div>
+
+  <!-- SCORE BOARD -->
+  <div class="scoreboard" id="scoreBoard">
+    <h2>🎉 Module Complete!</h2>
+    <p>Here's your Week 7 performance</p>
+    <div class="score-big" id="scoreBig">0/8</div>
+    <div class="score-stars" id="scoreStars">⭐⭐⭐</div>
+    <p class="score-msg" id="scoreMsg"></p>
+    <button class="score-restart" onclick="location.reload()">↺ Start Again</button>
+  </div>
+
+  <div class="page-nav">
+    <button class="nav-btn nav-prev" onclick="goTo(4)">← Back to Warfarin Case</button>
+    <span class="page-counter">Page 6 of 6</span>
+    <button class="nav-btn nav-next" disabled style="opacity:.4;cursor:not-allowed">✅ Complete</button>
+  </div>
+</div>
+</div>
+
+<footer>
+  <strong>Dr. Samar Melhem</strong> · Assistant Professor of Digital Health &amp; Health Informatics<br>
+  School of Pharmacy · University of Jordan · sa.melhem@ju.edu.jo · Office 225<br>
+  <span style="font-size:12px;opacity:.55;margin-top:6px;display:block">Informatics in Pharmacy Practice · 5th Year B.Pharm · Week 7 · © 2025</span>
+</footer>
+
+<script>
+/* ======================================
+   PAGE NAVIGATION
+====================================== */
+let currentPage = 0;
+const TOTAL_PAGES = 6;
+
+function goTo(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.step-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+  document.getElementById('sb'+n).classList.add('active');
+  for(let i=0;i<n;i++) document.getElementById('sb'+i).classList.add('done');
+  currentPage=n;
+  document.getElementById('miniProg').style.width=(n/(TOTAL_PAGES-1)*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ======================================
+   ANATOMY TOGGLES
+====================================== */
+function toggleAnat(id){
+  const el=document.getElementById(id);
+  const chev=document.getElementById('chev-'+id);
+  const isOpen=el.classList.contains('open');
+  el.classList.toggle('open',!isOpen);
+  if(chev) chev.textContent=isOpen?'▼':'▲';
+}
+
+/* ======================================
+   STICKY NOTES ON CODE
+====================================== */
+let notesRevealed=0;
+function revealNote(id){
+  const el=document.getElementById(id);
+  const hint=document.getElementById('notes-hint-w');
+  if(el){
+    if(hint) hint.style.display='none';
+    document.querySelectorAll('.note-item').forEach(n=>n.classList.remove('highlight'));
+    el.classList.add('visible');
+    el.classList.add('highlight');
+    el.scrollIntoView({behavior:'smooth',block:'nearest'});
+    notesRevealed++;
+    if(notesRevealed>=3){
+      const rb=document.getElementById('revealAll-w');
+      if(rb) rb.classList.add('shown');
+    }
+  }
+}
+function revealAllNotesW(){
+  document.getElementById('notes-hint-w').style.display='none';
+  document.querySelectorAll('.note-item').forEach(n=>n.classList.add('visible'));
+}
+
+/* ======================================
+   SCORE TRACKING
+====================================== */
+const answered={};
+let totalScore=0;
+const TOTAL=8;
+
+function markDone(id,correct){
+  if(answered[id]) return;
+  answered[id]=true;
+  if(correct) totalScore++;
+  if(Object.keys(answered).length===TOTAL) showScore();
+}
+function showScore(){
+  const sb=document.getElementById('scoreBoard');
+  sb.style.display='block';
+  document.getElementById('scoreBig').textContent=totalScore+'/'+TOTAL;
+  const stars=totalScore>=7?'⭐⭐⭐':totalScore>=5?'⭐⭐':'⭐';
+  document.getElementById('scoreStars').textContent=stars;
+  document.getElementById('scoreMsg').textContent=
+    totalScore>=7?'Excellent! You have a solid understanding of Arden Syntax and MLM structure — well done!':
+    totalScore>=5?'Good effort! Review the Knowledge category slots and the warfarin case, then try again.':
+    'Keep reviewing! Focus on the D·E·L·A·U framework and IF-THEN-ELSE logic before attempting again.';
+  sb.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ======================================
+   MCQ FEEDBACK MESSAGES
+====================================== */
+const MCQ_FB={
+  q1:{
+    ok:'✅ <strong>Correct!</strong> An MLM (Medical Logic Module) is the fundamental unit of Arden Syntax — a self-contained rule that knows when to run, what data to check, and what to do.',
+    bad:'❌ <strong>Not quite.</strong> An MLM is a <em>Medical Logic Module</em> — a self-contained, computer-executable rule that encodes one clinical decision.'
+  },
+  q2:{
+    ok:'✅ <strong>Correct!</strong> The EVOKE slot is the trigger — it tells the computer <em>when</em> to wake up and run the rule.',
+    bad:'❌ <strong>Not quite.</strong> The EVOKE slot defines the trigger. Remember D·E·L·A·U: <strong>E</strong>voke = When does the rule run?'
+  },
+  q3:{
+    ok:'✅ <strong>Correct!</strong> INR = 4.7 falls in the range 4.0 ≤ INR &lt; 5.0, so the ELEVATED branch fires. The first IF (≥5.0) is false, so it checks the ELSEIF (≥4.0 AND &lt;5.0) — that\'s true. Action: hold next dose, recheck in 24hr.',
+    bad:'❌ <strong>Not quite.</strong> Walk through the IF-THEN-ELSEIF logic in order: (1) Is INR ≥ 5.0? No, 4.7 &lt; 5.0. (2) Is INR ≥ 4.0 AND &lt; 5.0? Yes! ELEVATED branch fires.'
+  },
+  q4:{
+    ok:'✅ <strong>Correct!</strong> The warfarin MLM sets urgency = 95 for CRITICAL alerts (INR ≥ 5.0). This is a hard-stop requiring immediate intervention — pharmacist cannot proceed without clinical review.',
+    bad:'❌ <strong>Not quite.</strong> Check the urgency logic in the MLM: IF alert_level = "CRITICAL" THEN urgency_score = 95 (hard-stop). INR 5.8 triggers the CRITICAL branch.'
+  },
+  q6:{
+    ok:'✅ <strong>Correct!</strong> INR 2.5 is in the therapeutic range (2.0–3.0). The THERAPEUTIC branch sets <code>conclude false</code> — meaning NO alert fires. Patient continues current dose.',
+    bad:'❌ <strong>Not quite.</strong> INR 2.5 is therapeutic (2.0–3.0). This branch uses <code>conclude false</code> so no alert fires — the goal is to stay in this range.'
+  },
+  q7:{
+    ok:'✅ <strong>Correct!</strong> The ACTION slot outputs a comprehensive message: alert level, actual INR value with timestamp, current dose, AND the specific clinical action plan. This makes the alert actionable.',
+    bad:'❌ <strong>Not quite.</strong> Look at the ACTION slot code — it uses the || operator to concatenate: alert level, INR value, date, dose, and action_plan. It\'s a complete clinical message.'
+  }
+};
+
+function doMCQ(qId,btn,isOk,letter){
+  const container=document.getElementById(qId);
+  if(container.querySelector('.correct,.wrong')) return;
+  container.querySelectorAll('.opt').forEach(b=>b.classList.add('disabled'));
+  const fb=document.getElementById('fb-'+qId);
+  if(isOk){
+    btn.classList.add('correct');
+    showFB(fb,'ok',MCQ_FB[qId].ok);
+  } else {
+    btn.classList.add('wrong');
+    container.querySelectorAll('.opt').forEach(b=>{
+      if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes(',true,')) b.classList.add('correct');
+    });
+    showFB(fb,'bad',MCQ_FB[qId].bad);
+  }
+  markDone(qId,isOk);
+}
+
+function showFB(el,type,html){
+  el.className='fb show '+type;
+  el.querySelector('.fb-icon').textContent=type==='ok'?'✅':type==='bad'?'❌':'ℹ️';
+  el.querySelector('p').innerHTML=html;
+}
+
+/* ======================================
+   MATCHING
+====================================== */
+const MS={};
+function selL(el,gid,key){
+  if(el.style.opacity==='0.45') return;
+  if(!MS[gid]) MS[gid]={sel:null,done:{}};
+  document.querySelectorAll('[id^="'+gid+'-L-"]').forEach(e=>e.classList.remove('sel'));
+  MS[gid].sel=key; el.classList.add('sel');
+}
+function selR(el,gid,rk){
+  if(!MS[gid]||!MS[gid].sel) return;
+  const lk=MS[gid].sel;
+  MS[gid].done[lk]=rk;
+  document.querySelectorAll('[id^="'+gid+'-L-"]').forEach(e=>e.classList.remove('sel'));
+  MS[gid].sel=null;
+  document.querySelectorAll('[id^="'+gid+'-R-"]').forEach(e=>e.classList.remove('matched'));
+  Object.entries(MS[gid].done).forEach(([l,r])=>{
+    const re=document.getElementById(gid+'-R-'+r);
+    const le=document.getElementById(gid+'-L-'+l);
+    if(re) re.classList.add('matched');
+    if(le){le.style.opacity='0.45';le.classList.remove('sel');}
+  });
+}
+function checkMatch(gid,ans){
+  const state=MS[gid];
+  if(!state||Object.keys(state.done).length===0){
+    showFB(document.getElementById('fb-'+gid),'hint','ℹ️ Please make all your matches first.');
+    return;
+  }
+  let ok=0,total=Object.keys(ans).length;
+  Object.entries(ans).forEach(([lk,rk])=>{
+    const got=state.done[lk];
+    const re=document.getElementById(gid+'-R-'+rk);
+    if(got===rk){ok++;if(re){re.style.background='var(--green)';re.style.color='#fff';}}
+    else if(re){re.style.background='var(--coral)';re.style.color='#fff';}
+  });
+  const all=ok===total;
+  showFB(document.getElementById('fb-'+gid),all?'ok':'bad',
+    all?'✅ <strong>Perfect!</strong> All '+total+' matches are correct.':
+        '❌ <strong>'+ok+'/'+total+' correct.</strong> Incorrect matches are highlighted in red.');
+  markDone(gid,all);
+}
+function resetMatch(gid){
+  MS[gid]={sel:null,done:{}};
+  document.querySelectorAll('[id^="'+gid+'-L-"],[id^="'+gid+'-R-"]').forEach(el=>{
+    el.classList.remove('sel','matched');
+    el.style.opacity=''; el.style.background=''; el.style.color='';
+  });
+  const fb=document.getElementById('fb-'+gid);
+  fb.className='fb'; delete answered[gid];
+}
+
+/* ======================================
+   DRAG & DROP
+====================================== */
+const DRAG_ANS={db1:'dual',db2:'elseif',db3:'vitamin',db4:'false'};
+let dragging=null;
+function dStart(e,w){dragging=w;}
+function dDrop(e,bid,correct){
+  e.preventDefault();
+  if(!dragging) return;
+  const blank=document.getElementById(bid);
+  if(blank.classList.contains('ok-blank')) return;
+  const old=blank.getAttribute('data-w');
+  if(old){const c=document.getElementById('wc-'+old);if(c)c.classList.remove('used');}
+  blank.textContent=dragging;
+  blank.setAttribute('data-w',dragging);
+  blank.classList.remove('ok-blank','bad-blank');
+  const ch=document.getElementById('wc-'+dragging);
+  if(ch) ch.classList.add('used');
+  dragging=null;
+}
+function checkDrag(){
+  const blanks=['db1','db2','db3','db4'];
+  const filled=blanks.every(id=>document.getElementById(id).getAttribute('data-w'));
+  if(!filled){showFB(document.getElementById('fb-drag'),'hint','ℹ️ Fill all four blanks first.');return;}
+  let ok=0;
+  blanks.forEach(id=>{
+    const b=document.getElementById(id);
+    const w=b.getAttribute('data-w');
+    if(w===DRAG_ANS[id]){b.classList.add('ok-blank');b.classList.remove('bad-blank');ok++;}
+    else{b.classList.add('bad-blank');b.classList.remove('ok-blank');}
+  });
+  const all=ok===4;
+  showFB(document.getElementById('fb-drag'),all?'ok':'bad',
+    all?'✅ <strong>All correct!</strong> Great recall of warfarin MLM concepts.':
+        '❌ <strong>'+ok+'/4 correct.</strong> Review the warfarin case study on Page 4.');
+  markDone('drag5',all);
+}
+function resetDrag(){
+  ['db1','db2','db3','db4'].forEach(id=>{
+    const b=document.getElementById(id);
+    b.textContent=''; b.removeAttribute('data-w');
+    b.classList.remove('ok-blank','bad-blank');
+  });
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('used'));
+  document.getElementById('fb-drag').className='fb';
+  delete answered['drag5'];
+}
+</script>
+</body>
+</html>
